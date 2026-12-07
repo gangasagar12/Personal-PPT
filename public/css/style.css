@@ -3096,6 +3096,11 @@ h6 {
   color: var(--t2);
   flex: 1;
   margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 /* Skills/Tech Pills for Featured Projects */
@@ -3128,6 +3133,39 @@ h6 {
   padding-top: 0.75rem;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+}
+
+.explore-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--accent);
+  font-family: var(--ff-h);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--t), border-color var(--t), transform var(--t);
+}
+
+.explore-project-link:hover {
+  background: #3a6b85;
+  border-color: #3a6b85;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.explore-project-link i {
+  font-size: 1.1rem;
+  transition: transform var(--t);
+}
+
+.explore-project-link:hover i {
+  transform: translateX(3px);
 }
 
 .live-site-link,

@@ -6,8 +6,6 @@
  * defines application routes, and dispatches to controllers.
  */
 
-declare(strict_types=1);
-
 // Debug mode toggle via query parameter (?debug=1)
 if (isset($_GET['debug']) && $_GET['debug'] === '1') {
     ini_set('display_errors', '1');

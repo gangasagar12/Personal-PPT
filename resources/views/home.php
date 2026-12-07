@@ -945,11 +945,15 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
                 <?= htmlspecialchars($shortDesc) ?>
               </p>
 
-              <!-- Footer with Live Site link (no technology pills on card face) -->
+              <!-- Card actions -->
               <div class="home-project-footer">
                 <a href="<?= htmlspecialchars($p['live_url'] ?? '#') ?>" target="_blank" rel="noopener noreferrer" class="live-site-link">
                   <span>Live Site</span>
                   <i class="bx bx-link-external" aria-hidden="true"></i>
+                </a>
+                <a href="<?= $detailUrl ?>" class="explore-project-link">
+                  <span>Explore</span>
+                  <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
