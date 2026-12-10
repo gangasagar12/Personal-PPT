@@ -20,14 +20,10 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
 <!-- ── Main Navigation Header ── -->
 <header class="header" id="header">
   <div class="header-container">
-    <!-- Left: Personal Branding & Logo Avatar -->
+    <!-- Left: Personal Branding -->
     <a class="brand" href="<?= $is_home ? '#home' : '/' ?>" aria-label="Ganga Sagar Joshi Home">
-      <div class="brand-monogram">
-        <img src="/images/logo-square.png" alt="Ganga Sagar Joshi" class="brand-logo-img" width="42" height="42" />
-      </div>
       <div class="brand-info">
         <span class="brand-name">Ganga Sagar</span>
-       
       </div>
     </a>
 
@@ -51,6 +47,11 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
         <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
       </a>
 
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"
+        title="Switch to dark theme" aria-pressed="false">
+        <i class="bx bx-moon" aria-hidden="true"></i>
+      </button>
+
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
         aria-controls="mobileDrawer">
         <span class="bar"></span>
@@ -64,11 +65,8 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
 <!-- Mobile slide-in drawer -->
 <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-label="Mobile navigation menu" aria-hidden="true">
   <div class="drawer-header">
-    <div class="brand-monogram sm">
-      <img src="/images/logo-square.png" alt="Ganga Sagar Joshi" class="brand-logo-img" width="38" height="38" />
-    </div>
     <div class="drawer-meta">
-      <span class="drawer-name">Ganga Sagar </span>
+      <span class="drawer-name">Ganga Sagar</span>
       <span class="drawer-status"><span class="status-indicator"></span> Available for work</span>
     </div>
     <button class="drawer-close" id="drawerClose" aria-label="Close menu">
@@ -89,6 +87,11 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
   </nav>
 
   <div class="drawer-footer" style="margin-top:auto; padding-top:1.25rem; border-top:1px solid var(--bdr, #e2e8f0);">
+    <button class="theme-toggle theme-toggle-drawer" type="button" data-theme-toggle aria-label="Switch to dark theme"
+      title="Switch to dark theme" aria-pressed="false">
+      <i class="bx bx-moon" aria-hidden="true"></i>
+      <span data-theme-label>Dark theme</span>
+    </button>
     <a href="<?= $is_home ? '#contact' : '/#contact' ?>" class="btn-talk" style="width:100%; justify-content:center;">
       <span>Let's Talk</span>
       <i class="bx bx-right-arrow-alt"></i>

@@ -190,7 +190,7 @@ if (!function_exists('getTechBadgeInfo')) {
     /* ─── Main Details Section Layout ─── */
     .project-body-section {
       padding: clamp(3rem, 6vw, 5rem) 0;
-      background: #ffffff;
+      background: var(--bg);
     }
     .project-body-grid {
       display: grid;
@@ -210,7 +210,7 @@ if (!function_exists('getTechBadgeInfo')) {
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--bdr);
       box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
       margin-bottom: 2.75rem;
       background: #0f172a;
@@ -226,7 +226,7 @@ if (!function_exists('getTechBadgeInfo')) {
       font-family: var(--ff-h);
       font-size: clamp(1.4rem, 2.2vw, 1.85rem);
       font-weight: 700;
-      color: #0f172a;
+      color: var(--t1);
       margin-bottom: 1.15rem;
       line-height: 1.3;
     }
@@ -235,7 +235,7 @@ if (!function_exists('getTechBadgeInfo')) {
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #64748b;
+      color: var(--t3);
       margin-bottom: 0.35rem;
       display: block;
     }
@@ -243,7 +243,7 @@ if (!function_exists('getTechBadgeInfo')) {
     .project-intro-text {
       font-size: 1.02rem;
       line-height: 1.82;
-      color: #334155;
+      color: var(--t2);
       margin-bottom: 2.75rem;
     }
 
@@ -261,7 +261,7 @@ if (!function_exists('getTechBadgeInfo')) {
       gap: 0.85rem;
       font-size: 0.98rem;
       line-height: 1.6;
-      color: #334155;
+      color: var(--t2);
     }
     .project-features-list li i {
       color: #4B86A5;
@@ -348,8 +348,8 @@ if (!function_exists('getTechBadgeInfo')) {
       gap: 1.5rem;
     }
     .project-overview-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-card);
+      border: 1px solid var(--bdr);
       border-radius: 18px;
       padding: 2rem 1.75rem;
       box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
@@ -358,7 +358,7 @@ if (!function_exists('getTechBadgeInfo')) {
       font-family: var(--ff-h);
       font-size: 1.35rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--t1);
       margin-bottom: 1.5rem;
     }
     .overview-meta-list {
@@ -378,11 +378,11 @@ if (!function_exists('getTechBadgeInfo')) {
     .overview-meta-item .meta-val {
       font-size: 0.95rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--t1);
       line-height: 1.4;
     }
     .overview-meta-item a.meta-val {
-      color: #0f172a;
+      color: var(--t1);
       text-decoration: none;
       transition: color 0.2s;
     }
@@ -392,7 +392,7 @@ if (!function_exists('getTechBadgeInfo')) {
 
     .sidebar-divider {
       border: none;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid var(--bdr);
       margin: 1.5rem 0;
     }
 
@@ -407,7 +407,7 @@ if (!function_exists('getTechBadgeInfo')) {
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #64748b;
+      color: var(--t3);
     }
     .tech-tools-count {
       font-size: 0.74rem;
@@ -445,7 +445,7 @@ if (!function_exists('getTechBadgeInfo')) {
     .tech-tool-name {
       font-size: 0.76rem;
       font-weight: 600;
-      color: #475569;
+      color: var(--t2);
     }
 
     /* Icon Box Variants matching the reference screenshot */
@@ -502,8 +502,8 @@ if (!function_exists('getTechBadgeInfo')) {
       color: #dc2626;
     }
     .tech-default .tech-tool-icon-box {
-      background: #f1f5f9;
-      color: #475569;
+      background: var(--bg-alt);
+      color: var(--t2);
     }
 
     /* Action Buttons in Sidebar */
@@ -536,9 +536,9 @@ if (!function_exists('getTechBadgeInfo')) {
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+      background: var(--bg-card);
+      color: var(--t2);
+      border: 1px solid var(--bdr);
       padding: 0.85rem 1.25rem;
       border-radius: 10px;
       font-family: var(--ff-h);
@@ -548,15 +548,15 @@ if (!function_exists('getTechBadgeInfo')) {
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     .btn-back-works:hover {
-      background: #f8fafc;
-      border-color: #94a3b8;
-      color: #0f172a;
+      background: var(--bg-card-h);
+      border-color: var(--bdr-h);
+      color: var(--t1);
     }
 
     /* Need a Similar Platform Card */
     .similar-platform-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-alt);
+      border: 1px solid var(--bdr);
       border-radius: 16px;
       padding: 2rem 1.5rem;
       text-align: center;
@@ -565,12 +565,12 @@ if (!function_exists('getTechBadgeInfo')) {
       font-family: var(--ff-h);
       font-size: 1.15rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--t1);
       margin-bottom: 0.5rem;
     }
     .similar-card-desc {
       font-size: 0.88rem;
-      color: #64748b;
+      color: var(--t3);
       line-height: 1.55;
       margin-bottom: 1.25rem;
     }

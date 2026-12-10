@@ -63,8 +63,8 @@ class SEO {
                 'contentUrl' => $base . '/images/ganga-sagar-joshi-profile.jpeg',
                 'caption' => 'Ganga Sagar Joshi'
             ],
-            'jobTitle' => 'Software Developer & Backend Engineer',
-            'description' => 'Software Developer and Co-Founder at Strataflow Technologies, specializing in Python, Django backend engineering, scalable relational databases, and enterprise systems.',
+            'jobTitle' => 'Full Stack Developer & Technical Lead',
+            'description' => 'Full Stack Developer and Co-Founder at Strataflow Technologies, building web applications and scalable systems with Python, Django, REST APIs, and modern frontend technologies.',
             'worksFor' => [
                 '@type' => 'Organization',
                 'name' => 'Strataflow Technologies Pvt. Ltd.',
@@ -110,8 +110,8 @@ class SEO {
             '@type' => 'ProfilePage',
             '@id' => $base . '/#profilepage',
             'url' => $base,
-            'name' => 'Ganga Sagar Joshi — Software Developer & Django Backend Engineer',
-            'description' => 'Official portfolio and profile of Ganga Sagar Joshi, Software Developer & Technology Entrepreneur.',
+            'name' => 'Ganga Sagar Joshi — Full Stack Developer & Django Backend Engineer',
+            'description' => 'Official portfolio of Ganga Sagar Joshi, Full Stack Developer and Technology Entrepreneur.',
             'primaryImageOfPage' => [
                 '@type' => 'ImageObject',
                 '@id' => $base . '/#profile-image',
@@ -134,7 +134,7 @@ class SEO {
             '@id' => $base . '/#website',
             'url' => $base,
             'name' => 'Ganga Sagar Joshi Portfolio',
-            'description' => 'Official portfolio and software engineering showcase of Ganga Sagar Joshi.',
+            'description' => 'Official Full Stack Developer portfolio and web application showcase of Ganga Sagar Joshi.',
             'publisher' => [
                 '@id' => $base . '/#person'
             ]

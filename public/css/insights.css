@@ -19,6 +19,19 @@
   --nav-h: 72px;
 }
 
+:root[data-theme="dark"] {
+  --color-text-main: var(--t1);
+  --color-text-muted: var(--t3);
+  --color-text-subtle: var(--t-muted);
+  --color-bg-page: var(--bg);
+  --color-card-bg: var(--bg-card);
+  --color-border: var(--bdr);
+  --color-border-hover: var(--bdr-h);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
 /* Base resets & typography */
 body.insights-page-body {
   background-color: var(--color-bg-page);
@@ -358,7 +371,7 @@ body.insights-page-body {
   font-size: 0.92rem;
   /* clean, comfortable small reading size */
   line-height: 1.72;
-  color: #334155;
+  color: var(--color-text-main);
 }
 
 .article-body-content p {
@@ -392,11 +405,11 @@ body.insights-page-body {
 
 .article-body-content blockquote {
   border-left: 3px solid var(--color-primary);
-  background: #f8fafc;
+  background: var(--color-card-bg);
   padding: 0.85rem 1.25rem;
   margin: 1.25rem 0;
   border-radius: 0 8px 8px 0;
-  color: #475569;
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
@@ -413,11 +426,11 @@ body.insights-page-body {
 .article-body-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.82rem;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--color-bg-page);
+  color: var(--color-text-main);
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 }
 
 .article-body-content pre {
@@ -520,7 +533,7 @@ body.insights-page-body {
 }
 
 .recent-article-item:hover {
-  background: #f1f5f9;
+  background: var(--color-bg-page);
 }
 
 .recent-article-thumb {
@@ -581,7 +594,7 @@ body.insights-page-body {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--color-border);
 }
 
 .sidebar-author-details h4 {

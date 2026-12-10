@@ -25,12 +25,6 @@ class SitemapController {
                 'priority' => '1.0'
             ],
             [
-                'loc' => $base . '/profile',
-                'lastmod' => $today,
-                'changefreq' => 'weekly',
-                'priority' => '0.9'
-            ],
-            [
                 'loc' => $base . '/experience',
                 'lastmod' => $today,
                 'changefreq' => 'weekly',

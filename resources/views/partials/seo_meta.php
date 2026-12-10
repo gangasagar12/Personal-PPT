@@ -13,13 +13,19 @@ try {
 
 $canonicalPath = $seo_path ?? parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $canonicalUrl = $seo_canonical ?? $baseUrl . ($canonicalPath === '/' ? '' : $canonicalPath);
-$title = $seo_title ?? 'Ganga Sagar Joshi — Software Developer & Django Backend Engineer';
-$desc = $seo_desc ?? "Portfolio of Ganga Sagar Joshi, Software Developer & Co-Founder at Strataflow Technologies specializing in Python, Django, scalable REST APIs, relational databases, and AI systems in Kathmandu, Nepal.";
+$title = $seo_title ?? 'Ganga Sagar Joshi — Full Stack Developer & Django Backend Engineer';
+$desc = $seo_desc ?? "Portfolio of Ganga Sagar Joshi, Full Stack Developer and Co-Founder at Strataflow Technologies, specializing in web applications, Python, Django, scalable REST APIs, and relational databases in Kathmandu, Nepal.";
 $imageRel = !empty($seo_image) ? '/' . ltrim($seo_image, '/') : '/images/logo-square.png';
 $imageUrl = str_starts_with($imageRel, 'http') ? $imageRel : $baseUrl . $imageRel;
 $type = $seo_type ?? 'website';
 $noindex = !empty($seo_noindex);
 ?>
+
+  <script>
+    if (localStorage.getItem('portfolio-theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
 
   <!-- Canonical URL -->
   <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>" />
@@ -27,6 +33,7 @@ $noindex = !empty($seo_noindex);
   <!-- Indexing & Robots Directives -->
 <?php if ($noindex): ?>
   <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
 <?php else: ?>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -37,8 +44,10 @@ $noindex = !empty($seo_noindex);
   <meta name="creator" content="Ganga Sagar Joshi" />
   <meta name="publisher" content="Strataflow Technologies Pvt. Ltd." />
   <meta name="description" content="<?= htmlspecialchars($desc) ?>" />
-  <meta name="keywords" content="Ganga Sagar Joshi, Software Developer Nepal, Django Backend Engineer, Python Developer Kathmandu, Strataflow Technologies, SaaS Product Builder, REST APIs, PostgreSQL" />
+  <meta name="keywords" content="Ganga Sagar Joshi, Full Stack Developer Nepal, Django Backend Engineer, Python Developer Kathmandu, Strataflow Technologies, SaaS Product Builder, REST APIs, PostgreSQL" />
   <meta name="theme-color" content="#0b1329" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- GEO & Local SEO (Kathmandu, Bagmati, Nepal) -->
   <meta name="geo.region" content="NP-BA" />

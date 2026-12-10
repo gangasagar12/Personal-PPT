@@ -12,7 +12,8 @@
       'seo_desc' => 'Official company and entrepreneurship profile of Strataflow Technologies Pvt. Ltd. co-founded by Ganga Sagar Joshi, delivering enterprise IT solutions and scalable software systems in Kathmandu, Nepal.',
       'seo_canonical' => \App\Core\SEO::url('/profile'),
       'seo_image' => '/images/ganga-sagar-joshi-profile.jpeg',
-      'seo_type' => 'profile'
+      'seo_type' => 'profile',
+      'seo_noindex' => true
   ]);
   ?>
 

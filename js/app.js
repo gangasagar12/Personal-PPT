@@ -10,7 +10,7 @@
 if (document.querySelector('.typed-text')) {
   new Typed('.typed-text', {
     strings: [
-      'Software Developer',
+      'Full Stack Developer',
       'Django Backend Engineer',
       'Technology Entrepreneur',
       'SaaS Product Builder',
@@ -26,6 +26,42 @@ if (document.querySelector('.typed-text')) {
 /* ─── 2. Year in footer ─────────────────────────────────────────── */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ─── Theme toggle ─────────────────────────────────────────────── */
+const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', isDark ? '#0b1329' : '#f8fafc');
+
+  themeButtons.forEach(button => {
+    const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+    button.setAttribute('aria-pressed', String(isDark));
+
+    const icon = button.querySelector('i');
+    if (icon) icon.className = isDark ? 'bx bx-sun' : 'bx bx-moon';
+
+    const text = button.querySelector('[data-theme-label]');
+    if (text) text.textContent = isDark ? 'Light theme' : 'Dark theme';
+  });
+}
+
+if (themeButtons.length) {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  themeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
+  });
+}
 
 /* ─── 3. Scroll-progress bar ────────────────────────────────────── */
 const progressBar = document.getElementById('scrollProgress');

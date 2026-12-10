@@ -15,7 +15,7 @@ $is_home = ($uri === '/' || $uri === '' || $uri === '/index.php');
           <span>Ganga Sagar<span class="dot">.</span></span>
         </a>
         <p class="footer-tagline">
-          Software Developer &bull; Co-Founder at Strataflow Technologies
+          Full Stack Developer &bull; Co-Founder at Strataflow Technologies
         </p>
       </div>
 

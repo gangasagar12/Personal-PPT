@@ -8,7 +8,7 @@
   <?php
   \App\Core\View::partial('seo_meta', [
       'seo_title' => 'Career Journey & Awards — Ganga Sagar Joshi',
-      'seo_desc' => 'Professional working experience, software engineering track record, technology leadership, and honors/awards earned by Ganga Sagar Joshi.',
+      'seo_desc' => 'Full Stack Developer career experience, technical leadership, project highlights, and awards earned by Ganga Sagar Joshi in Kathmandu, Nepal.',
       'seo_canonical' => \App\Core\SEO::url('/experience'),
       'seo_image' => '/images/ganga-sagar-joshi-profile.jpeg',
       'seo_type' => 'profile'
@@ -74,17 +74,8 @@
                   
                   <p class="serpentine-desc"><?= htmlspecialchars($exp['description']) ?></p>
 
-                  <?php if (!empty($exp['responsibilities_array'])): ?>
-                    <div class="serpentine-resp-label">Responsibilities:</div>
-                    <ul class="serpentine-bullets">
-                      <?php foreach ($exp['responsibilities_array'] as $resp): ?>
-                        <li><?= htmlspecialchars($resp) ?></li>
-                      <?php endforeach; ?>
-                    </ul>
-                  <?php endif; ?>
-
                   <?php if (!empty($exp['skills_array'])): ?>
-                    <div class="exp-tech-tags" style="margin-top: 1rem;">
+                    <div class="exp-tech-tags" aria-label="Skills">
                       <?php foreach ($exp['skills_array'] as $skill): ?>
                         <span class="exp-tech-tag"><?= htmlspecialchars($skill) ?></span>
                       <?php endforeach; ?>
@@ -127,7 +118,7 @@
             Awards &amp; <span class="gradient-text">Honors Gallery</span>
           </h2>
           <p class="section-subtitle">
-            Academic achievements, recognitions, and awards earned along the way.
+            Awards, honors, and certificates earned along the way.
           </p>
         </div>
 
@@ -164,6 +155,38 @@
               </article>
             <?php endforeach; ?>
           <?php endif; ?>
+
+          <?php foreach ($certificates ?? [] as $certificate): ?>
+            <article class="award-card certificate-card">
+              <div class="award-image-wrap">
+                <?php if ($certificate['type'] === 'pdf'): ?>
+                  <iframe
+                    class="award-pdf-preview"
+                    src="<?= htmlspecialchars($certificate['url']) ?>#page=1&toolbar=0&navpanes=0"
+                    title="<?= htmlspecialchars($certificate['title']) ?> certificate preview"
+                    loading="lazy"
+                    aria-hidden="true"></iframe>
+                <?php else: ?>
+                  <a href="<?= htmlspecialchars($certificate['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="View <?= htmlspecialchars($certificate['title']) ?> certificate">
+                    <img src="<?= htmlspecialchars($certificate['url']) ?>"
+                         alt="<?= htmlspecialchars($certificate['title']) ?> certificate"
+                         loading="lazy" />
+                  </a>
+                <?php endif; ?>
+              </div>
+
+              <div class="award-body">
+                <h3 class="award-title"><?= htmlspecialchars($certificate['title']) ?></h3>
+                <a class="award-certificate-link"
+                   href="<?= htmlspecialchars($certificate['url']) ?>"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  <span>View Certificate</span>
+                  <i class="bx bx-link-external" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          <?php endforeach; ?>
         </div>
 
       </div>
@@ -177,7 +200,7 @@
             <span class="exp-cta-tag">Ready for Collaboration</span>
             <h2>Let's Build Great Software Together</h2>
             <p>
-              Looking for a dedicated software developer, backend specialist, or tech partner for your next venture? Let's talk.
+              Looking for a Full Stack Developer, backend specialist, or tech partner for your next venture? Let's talk.
             </p>
           </div>
           <div class="exp-cta-buttons">

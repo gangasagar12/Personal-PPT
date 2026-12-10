@@ -6,5 +6,6 @@ Disallow: /admin/
 Disallow: /backend/
 Disallow: /config/
 Disallow: /database/
+Disallow: /profile
 
 Sitemap: https://gangasagar.com.np/sitemap.xml

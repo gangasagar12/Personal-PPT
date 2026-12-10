@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ganga Sagar Joshi — Software Developer &amp; Django Backend Engineer</title>
+  <title>Ganga Sagar Joshi — Full Stack Developer &amp; Django Backend Engineer</title>
   <meta name="google-site-verification" content="yC0FjFq6eXnCaYa6D_VLggwR7D7smVDaFGP6gQ3wn4w" />
 
   <?php
   \App\Core\View::partial('seo_meta', [
-      'seo_title' => 'Ganga Sagar Joshi — Software Developer & Django Backend Engineer',
-      'seo_desc' => 'Official portfolio of Ganga Sagar Joshi, Software Developer & Co-Founder at Strataflow Technologies specializing in Python, Django, scalable REST APIs, and full-stack software systems in Kathmandu, Nepal.',
+      'seo_title' => 'Ganga Sagar Joshi — Full Stack Developer & Django Backend Engineer',
+      'seo_desc' => 'Official portfolio of Ganga Sagar Joshi, Full Stack Developer and Co-Founder at Strataflow Technologies, building web applications and scalable systems with Python, Django, REST APIs, and modern frontend technologies in Kathmandu, Nepal.',
       'seo_canonical' => 'https://gangasagar.com.np',
       'seo_image' => '/images/ganga-sagar-joshi-profile.jpeg',
       'seo_type' => 'website'
@@ -68,9 +68,7 @@
           </div>
 
           <p class="hero-description">
-            I build backend systems, business applications, and scalable software solutions using  modern technologies.
-
-As Co-Founder of Strataflow Technologies, I work on turning real-world business challenges into practical digital products.
+            I'm Ganga Sagar Joshi, a Kathmandu-based Full Stack Developer and Co-Founder of Strataflow Technologies. I build reliable web applications and practical digital products using Python, Django, REST APIs, and modern technologies.
           </p>
 
           <!-- Action Buttons -->
@@ -318,7 +316,7 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
     </div>
 
 
-    <!-- ── About Me Section (Editorial Layout with Signature) ── -->
+    <!-- ── About Me Section ── -->
     <section class="about-editorial-section" id="about">
       <div class="container">
 
@@ -336,61 +334,24 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
         <!-- Editorial Split Layout -->
         <div class="about-editorial-grid">
 
-          
           <div class="about-visual-column">
             <div class="about-transparent-photo-wrap">
-              <img src="/images/ganga-sagar-joshi.png" alt="Ganga Sagar Joshi — Software Developer & Tech Entrepreneur" class="about-transparent-portrait"
+              <img src="/images/ganga-sagar-joshi.png" alt="Ganga Sagar Joshi — Full Stack Developer & Tech Entrepreneur" class="about-transparent-portrait"
                 width="340" height="403" loading="lazy" />
             </div>
 
-            <!-- Original Transparent Signature (No Hover Effect) -->
-            <div class="about-signature-block">
-              <img src="/images/ganga-sagar-joshi-signature.png" alt="Ganga Sagar Joshi Signature" class="about-signature-img" width="220"
-                height="94" loading="lazy" />
-              <span class="signature-caption">Ganga Sagar Joshi</span>
-
-              <div class="signature-contact-info">
-                <span class="signature-contact-label">Contact Me</span>
-                <a href="tel:+9779746332963" class="signature-contact-item">
-                  <i class="bx bx-phone" aria-hidden="true"></i> +977 9746332963
-                </a>
-                <a href="mailto:info@gangasagar.com.np" class="signature-contact-item">
-                  <i class="bx bx-envelope" aria-hidden="true"></i> info@gangasagar.com.np
-                </a>
-              </div>
-            </div>
           </div>
 
           <!-- Right Column: Description & Story -->
           <div class="about-content-column">
             <div class="about-role-badge">
               <i class="bx bx-code-alt" aria-hidden="true"></i>
-              <span>Software Developer &amp; Tech Entrepreneur &bull; Kathmandu, Nepal</span>
+              <span>Full Stack Developer &amp; Tech Entrepreneur &bull; Kathmandu, Nepal</span>
             </div>
 
-            <!-- 2-Column Editorial Paragraphs matching the user's reference -->
-            <div class="about-columns-wrap">
-              <div class="about-text-col">
-                <p class="editorial-p">
-                  Hey! I'm Ganga Sagar Joshi, a Software Developer, Backend Engineer, and Technology Entrepreneur based in Kathmandu, Nepal. I'm currently pursuing a Bachelor of Computer Applications (BCA) at Kantipur City College, with a passion for building practical software solutions and exploring emerging technologies.
-                </p>
-                <p class="editorial-p">
-                  I primarily work with Python, Django, REST APIs, and relational databases, focusing on backend development, application architecture, and scalable business solutions. I enjoy transforming complex requirements into reliable, maintainable, and user-friendly software.
-                </p>
-                <p class="editorial-p">
-                  Beyond development, I'm a Co-Founder of Strataflow Technologies Pvt. Ltd., where I contribute to building technology-driven solutions for businesses and institutions. My work includes product development and healthcare software solutions, particularly dental practice management platforms.
-                </p>
-              </div>
-
-              <div class="about-text-col">
-                <p class="editorial-p">
-                  I'm continuously exploring AI and Machine Learning, AWS, Docker, DevOps, and cloud technologies to expand my engineering capabilities. I believe great software is built through thoughtful architecture, continuous learning, and a genuine understanding of real-world problems.
-                </p>
-                <p class="editorial-p">
-                  Outside technology, I enjoy traveling, discovering new perspectives, and learning new things. I'm always open to meaningful collaborations, innovative ideas, and opportunities to build technology that creates real value.
-                </p>
-              </div>
-            </div>
+            <p class="editorial-p">
+              I'm a Kathmandu-based Full Stack Developer, BCA student at Kantipur City College, and Co-Founder of Strataflow Technologies. I build reliable web applications and practical digital products with Python, Django, REST APIs, and relational databases, focusing on real-world business needs.
+            </p>
 
             <!-- Quick Info & Action Bar -->
             <div class="about-actions-bar">
@@ -533,14 +494,6 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
                 
                 <p class="serpentine-desc"><?= htmlspecialchars($exp['description']) ?></p>
 
-                <?php if (!empty($exp['responsibilities_array'])): ?>
-                  <div class="serpentine-resp-label">Responsibilities:</div>
-                  <ul class="serpentine-bullets">
-                    <?php foreach ($exp['responsibilities_array'] as $resp): ?>
-                      <li><?= htmlspecialchars($resp) ?></li>
-                    <?php endforeach; ?>
-                  </ul>
-                <?php endif; ?>
               </div>
 
               <!-- Connecting Line between Item 1 and Item 2 -->
@@ -1100,7 +1053,7 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
         </div>
 
         <div style="text-align: center; margin-top: 2.5rem;">
-          <a href="/insights" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.6rem; border-radius: 9999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; color: #0f172a; background: #fff; transition: all 0.2s;">
+          <a href="/insights" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.6rem; border-radius: 9999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid var(--bdr); color: var(--t1); background: var(--bg-card); transition: all 0.2s;">
             <span>Explore All Insights</span>
             <i class="bx bx-right-arrow-alt"></i>
           </a>
@@ -1133,16 +1086,9 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
                   autocomplete="email" />
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required />
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone <span
-                    style="font-weight:400;text-transform:none;opacity:.7">(optional)</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" autocomplete="tel" />
-              </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required />
             </div>
             <div class="form-group">
               <label for="message">Your Message</label>
@@ -1166,14 +1112,6 @@ As Co-Founder of Strataflow Technologies, I work on turning real-world business 
               <div class="info-text">
                 <h3>Email</h3>
                 <a href="mailto:info@gangasagar.com.np">info@gangasagar.com.np</a>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <div class="info-icon"><i class="bx bx-phone" aria-hidden="true"></i></div>
-              <div class="info-text">
-                <h3>Phone</h3>
-                <a href="tel:+9779746332963">+977 9746332963</a>
               </div>
             </div>
 

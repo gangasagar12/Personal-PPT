@@ -90,6 +90,9 @@ class Experience extends Model {
             self::ensureTable();
             $items = self::all('display_order ASC, id ASC');
             foreach ($items as &$item) {
+                if (($item['role'] ?? '') === 'Freelance Software Developer') {
+                    $item['role'] = 'Freelance Full Stack Developer';
+                }
                 $item['skills_array'] = !empty($item['skills']) ? array_map('trim', explode(',', $item['skills'])) : [];
                 $item['responsibilities_array'] = !empty($item['responsibilities']) ? array_filter(array_map('trim', explode("\n", $item['responsibilities']))) : [];
             }
@@ -126,7 +129,7 @@ class Experience extends Model {
 [
     'id' => 2,
     'company' => 'Self-Employed',
-    'role' => 'Freelance Software Developer',
+    'role' => 'Freelance Full Stack Developer',
     'period' => '2025 – 2026',
     'location' => 'Kathmandu, Nepal',
     'status' => 'Completed',

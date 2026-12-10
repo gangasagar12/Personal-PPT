@@ -1,10 +1,5 @@
 <?php
-/**
- * Ganga Sagar Joshi Portfolio — Front Controller Gateway
- * 
- * Forwards requests directly to the public/ front controller
- * or dispatches directly if running flat without subfolder.
- */
+
 
 declare(strict_types=1);
 
