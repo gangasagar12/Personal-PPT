@@ -18,9 +18,9 @@ Router::get('/experience', [ExperienceController::class, 'index']);
 Router::get('/experience.html', [ExperienceController::class, 'index']);
 Router::get('/career', [ExperienceController::class, 'index']);
 
-// 2. Entrepreneurship Profile (Strataflow Technologies)
-Router::get('/profile', [ProfileController::class, 'index']);
-Router::get('/profile.html', [ProfileController::class, 'index']);
+// 2. Entrepreneurship Profile (Strataflow Technologies) — Hidden/Disabled
+// Router::get('/profile', [ProfileController::class, 'index']);
+// Router::get('/profile.html', [ProfileController::class, 'index']);
 
 // 3. Technical Insights & Blog (List & Detail)
 Router::get('/insights', [BlogController::class, 'index']);

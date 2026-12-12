@@ -45,7 +45,8 @@ $noindex = !empty($seo_noindex);
   <meta name="publisher" content="Strataflow Technologies Pvt. Ltd." />
   <meta name="description" content="<?= htmlspecialchars($desc) ?>" />
   <meta name="keywords" content="Ganga Sagar Joshi, Full Stack Developer Nepal, Django Backend Engineer, Python Developer Kathmandu, Strataflow Technologies, SaaS Product Builder, REST APIs, PostgreSQL" />
-  <meta name="theme-color" content="#0b1329" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 

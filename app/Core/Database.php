@@ -43,19 +43,20 @@ class Database {
                         $dsnCandidates[] = "mysql:host=localhost;dbname={$db};charset={$charset}";
                     } else {
                         $dsnCandidates[] = "mysql:host={$host};port={$port};dbname={$db};charset={$charset}";
-                        $dsnCandidates[] = "mysql:host=localhost;dbname={$db};charset={$charset}";
                     }
 
-                    // Common Linux cPanel unix socket fallbacks if TCP connection is refused
-                    $commonSockets = ['/var/lib/mysql/mysql.sock', '/tmp/mysql.sock', '/var/run/mysqld/mysqld.sock'];
-                    foreach ($commonSockets as $sock) {
-                        if (@file_exists($sock)) {
-                            $dsnCandidates[] = "mysql:unix_socket={$sock};dbname={$db};charset={$charset}";
+                    // Common Linux cPanel unix socket fallbacks only when connecting locally
+                    if ($host === 'localhost' || $host === '127.0.0.1') {
+                        $commonSockets = ['/var/lib/mysql/mysql.sock', '/tmp/mysql.sock', '/var/run/mysqld/mysqld.sock'];
+                        foreach ($commonSockets as $sock) {
+                            if (@file_exists($sock)) {
+                                $dsnCandidates[] = "mysql:unix_socket={$sock};dbname={$db};charset={$charset}";
+                            }
                         }
                     }
 
                     $connected = false;
-                    $lastException = null;
+                    $firstException = null;
 
                     foreach ($dsnCandidates as $candidateDsn) {
                         try {
@@ -67,7 +68,9 @@ class Database {
                             $connected = true;
                             break;
                         } catch (PDOException $pe) {
-                            $lastException = $pe;
+                            if ($firstException === null) {
+                                $firstException = $pe;
+                            }
                             // If error is 1049 (Unknown database), try auto-creating if privileges permit
                             if ($pe->getCode() == 1049 || strpos($pe->getMessage(), 'Unknown database') !== false) {
                                 try {
@@ -86,7 +89,7 @@ class Database {
                     }
 
                     if (!$connected) {
-                        throw $lastException ?? new PDOException("Could not connect to MySQL database.");
+                        throw $firstException ?? new PDOException("Could not connect to MySQL database.");
                     }
                 }
 

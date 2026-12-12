@@ -23,21 +23,20 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
     <!-- Left: Personal Branding -->
     <a class="brand" href="<?= $is_home ? '#home' : '/' ?>" aria-label="Ganga Sagar Joshi Home">
       <div class="brand-info">
-        <span class="brand-name">Ganga Sagar</span>
+        <span class="brand-name">GANGA SAGAR<span class="ed-brand-dot">.</span></span>
       </div>
     </a>
 
-    <!-- Center: Desktop Navigation Links -->
-    <nav class="navbar" id="desktopNav" aria-label="Primary navigation">
-      <a href="<?= $is_home ? '#home' : '/' ?>" class="nav-link <?= $active_page === 'home' ? 'active' : '' ?>">Home</a>
-      <a href="<?= $is_home ? '#about' : '/#about' ?>" class="nav-link <?= $active_page === 'about' ? 'active' : '' ?>">About</a>
-      <a href="/experience" class="nav-link <?= $active_page === 'experience' ? 'active' : '' ?>">Experience</a>
-     
-      <a href="<?= $is_home ? '#services' : '/#services' ?>" class="nav-link <?= $active_page === 'services' ? 'active' : '' ?>">Services</a>
-      <a href="/projects" class="nav-link <?= $active_page === 'projects' ? 'active' : '' ?>">Projects</a>
-      <a href="/profile" class="nav-link <?= $active_page === 'profile' ? 'active' : '' ?>">Entrepreneurship Profile</a>
-      <a href="/insights" class="nav-link <?= $active_page === 'insights' ? 'active' : '' ?>">Insights</a>
-      <a href="<?= $is_home ? '#contact' : '/#contact' ?>" class="nav-link <?= $active_page === 'contact' ? 'active' : '' ?>">Contact</a>
+    <!-- Center: Desktop Segmented Pill Navigation (Orvante Style) -->
+    <nav class="navbar ed-nav-pill" id="desktopNav" aria-label="Primary navigation">
+      <span class="ed-nav-indicator" id="edNavIndicator" aria-hidden="true"></span>
+      <a href="<?= $is_home ? '#home' : '/' ?>" class="nav-link <?= $active_page === 'home' ? 'active is-lit' : '' ?>">Home</a>
+      <a href="<?= $is_home ? '#about' : '/#about' ?>" class="nav-link <?= $active_page === 'about' ? 'active is-lit' : '' ?>">About</a>
+      <a href="/experience" class="nav-link <?= $active_page === 'experience' ? 'active is-lit' : '' ?>">Experience</a>
+      <a href="<?= $is_home ? '#services' : '/#services' ?>" class="nav-link <?= $active_page === 'services' ? 'active is-lit' : '' ?>">Services</a>
+      <a href="/projects" class="nav-link <?= $active_page === 'projects' ? 'active is-lit' : '' ?>">Projects</a>
+      <a href="/insights" class="nav-link <?= $active_page === 'insights' ? 'active is-lit' : '' ?>">Insights</a>
+      <a href="<?= $is_home ? '#contact' : '/#contact' ?>" class="nav-link <?= $active_page === 'contact' ? 'active is-lit' : '' ?>">Contact</a>
     </nav>
 
     <!-- Right: Let's Talk Action Button & Mobile Hamburger -->
@@ -81,7 +80,6 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
     
     <a href="<?= $is_home ? '#services' : '/#services' ?>" class="drawer-link <?= $active_page === 'services' ? 'active' : '' ?>"><i class="bx bx-wrench"></i><span>Services</span></a>
     <a href="/projects" class="drawer-link <?= $active_page === 'projects' ? 'active' : '' ?>"><i class="bx bx-folder"></i><span>Projects</span></a>
-    <a href="/profile" class="drawer-link <?= $active_page === 'profile' ? 'active' : '' ?>"><i class="bx bx-user-pin"></i><span>Entrepreneurship Profile</span></a>
     <a href="/insights" class="drawer-link <?= $active_page === 'insights' ? 'active' : '' ?>"><i class="bx bx-bulb"></i><span>Insights</span></a>
     <a href="<?= $is_home ? '#contact' : '/#contact' ?>" class="drawer-link <?= $active_page === 'contact' ? 'active' : '' ?>"><i class="bx bx-envelope"></i><span>Contact</span></a>
   </nav>
@@ -101,3 +99,46 @@ $is_home = ($active_page === 'home' && ($uri === '/' || $uri === '' || $uri === 
 
 <!-- Backdrop Overlay for Mobile Drawer -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<!-- Sliding Segmented Nav Pill Controller -->
+<script>
+  (function () {
+    const nav = document.getElementById('desktopNav');
+    const indicator = document.getElementById('edNavIndicator');
+    if (!nav || !indicator) return;
+
+    const links = Array.from(nav.querySelectorAll('.nav-link'));
+    let activeLink = links.find(l => l.classList.contains('active')) || links[0];
+
+    function movePill(target, immediate) {
+      if (!target || nav.offsetParent === null) return;
+      if (immediate) indicator.style.transition = 'none';
+      indicator.style.width = target.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + target.offsetLeft + 'px)';
+      if (immediate) {
+        indicator.getBoundingClientRect();
+        indicator.style.transition = '';
+      }
+      links.forEach(l => l.classList.toggle('is-lit', l === target));
+    }
+
+    movePill(activeLink, true);
+    window.addEventListener('resize', () => movePill(activeLink, true));
+
+    links.forEach(link => {
+      link.addEventListener('mouseenter', () => movePill(link, false));
+      link.addEventListener('focus', () => movePill(link, false));
+      link.addEventListener('click', () => {
+        if (activeLink) activeLink.classList.remove('active');
+        activeLink = link;
+        activeLink.classList.add('active');
+        movePill(activeLink, false);
+      });
+    });
+
+    nav.addEventListener('mouseleave', () => {
+      activeLink = links.find(l => l.classList.contains('active')) || activeLink;
+      movePill(activeLink, false);
+    });
+  })();
+</script>

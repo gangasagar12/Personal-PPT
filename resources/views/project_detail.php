@@ -92,631 +92,82 @@ if (!function_exists('getTechBadgeInfo')) {
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/insights.css" />
-
-  <style>
-    /* ─── Hero Dark Banner with Navbar Clearance ─── */
-    .project-hero-banner {
-      background: linear-gradient(180deg, #070d1e 0%, #0b1329 60%, #0f172a 100%);
-      color: #ffffff;
-      margin-top: var(--nav-h, 72px);
-      padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4rem);
-      position: relative;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .project-hero-breadcrumbs {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      color: #94a3b8;
-      margin-bottom: 1.25rem;
-    }
-    .project-hero-breadcrumbs a {
-      color: #94a3b8;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .project-hero-breadcrumbs a:hover {
-      color: #38bdf8;
-    }
-    .project-hero-breadcrumbs .crumb-sep {
-      color: #475569;
-      font-size: 0.8rem;
-    }
-    .project-hero-breadcrumbs .crumb-active {
-      color: #38bdf8;
-      font-weight: 500;
-    }
-    .project-hero-tags {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-    .project-tag-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.85rem;
-      border-radius: 6px;
-    }
-    .tag-category {
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .tag-domain {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      text-transform: lowercase;
-      letter-spacing: normal;
-      font-weight: 500;
-    }
-    .project-hero-title {
-      font-family: var(--ff-h);
-      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-      margin-bottom: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .project-hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.75rem;
-      font-size: 0.95rem;
-      color: #94a3b8;
-    }
-    .project-hero-meta strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .project-hero-meta a {
-      color: #38bdf8;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .project-hero-meta a:hover {
-      text-decoration: underline;
-    }
-
-    /* ─── Main Details Section Layout ─── */
-    .project-body-section {
-      padding: clamp(3rem, 6vw, 5rem) 0;
-      background: var(--bg);
-    }
-    .project-body-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 350px;
-      gap: clamp(2.5rem, 4vw, 4rem);
-      align-items: start;
-    }
-    @media (max-width: 992px) {
-      .project-body-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-    }
-
-    /* ─── Left Column Showcase ─── */
-    .project-main-showcase {
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--bdr);
-      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
-      margin-bottom: 2.75rem;
-      background: #0f172a;
-    }
-    .project-main-showcase img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-
-    .project-sec-heading {
-      font-family: var(--ff-h);
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-      font-weight: 700;
-      color: var(--t1);
-      margin-bottom: 1.15rem;
-      line-height: 1.3;
-    }
-    .project-sec-subheading {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--t3);
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .project-intro-text {
-      font-size: 1.02rem;
-      line-height: 1.82;
-      color: var(--t2);
-      margin-bottom: 2.75rem;
-    }
-
-    /* Core Features List */
-    .project-features-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 3rem;
-      display: grid;
-      gap: 0.85rem;
-    }
-    .project-features-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: var(--t2);
-    }
-    .project-features-list li i {
-      color: #4B86A5;
-      font-size: 1.35rem;
-      margin-top: 0.15rem;
-      flex-shrink: 0;
-    }
-
-    /* Demo Screenshots Grid */
-    .project-screenshots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3rem;
-    }
-    @media (max-width: 640px) {
-      .project-screenshots-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .screenshot-thumb-card {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      background: #0f172a;
-      cursor: pointer;
-      aspect-ratio: 16 / 10;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .screenshot-thumb-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.16);
-    }
-    .screenshot-thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .screenshot-thumb-card:hover img {
-      transform: scale(1.03);
-    }
-    .screenshot-zoom-pill {
-      position: absolute;
-      bottom: 0.85rem;
-      right: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 600;
-      backdrop-filter: blur(4px);
-      transition: background 0.2s ease;
-    }
-    .screenshot-thumb-card:hover .screenshot-zoom-pill {
-      background: rgba(37, 99, 235, 0.95);
-    }
-
-    /* Business Impact Callout Box */
-    .project-impact-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 14px;
-      padding: 1.75rem 2rem;
-      color: #166534;
-      font-size: 1rem;
-      line-height: 1.75;
-      margin-bottom: 2rem;
-    }
-
-    /* ─── Right Column Sticky Sidebar ─── */
-    .project-sidebar {
-      position: sticky;
-      top: calc(var(--nav-h, 72px) + 1.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-    .project-overview-card {
-      background: var(--bg-card);
-      border: 1px solid var(--bdr);
-      border-radius: 18px;
-      padding: 2rem 1.75rem;
-      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
-    }
-    .sidebar-card-title {
-      font-family: var(--ff-h);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--t1);
-      margin-bottom: 1.5rem;
-    }
-    .overview-meta-list {
-      display: grid;
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
-    }
-    .overview-meta-item .meta-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-    .overview-meta-item .meta-val {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--t1);
-      line-height: 1.4;
-    }
-    .overview-meta-item a.meta-val {
-      color: var(--t1);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .overview-meta-item a.meta-val:hover {
-      color: #4B86A5;
-    }
-
-    .sidebar-divider {
-      border: none;
-      border-top: 1px solid var(--bdr);
-      margin: 1.5rem 0;
-    }
-
-    .tech-utilized-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.15rem;
-    }
-    .tech-utilized-title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--t3);
-    }
-    .tech-tools-count {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-
-    /* Tech App Badges Grid */
-    .tech-tools-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.75rem;
-    }
-    .tech-tool-badge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.45rem;
-    }
-    .tech-tool-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      transition: transform 0.2s ease;
-    }
-    .tech-tool-badge:hover .tech-tool-icon-box {
-      transform: scale(1.08);
-    }
-    .tech-tool-name {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--t2);
-    }
-
-    /* Icon Box Variants matching the reference screenshot */
-    .tech-dj .tech-tool-icon-box {
-      background: #ecfdf5;
-      color: #059669;
-      font-weight: 800;
-      font-family: monospace;
-      font-size: 1.2rem;
-    }
-    .tech-py .tech-tool-icon-box {
-      background: #fefce8;
-      color: #ca8a04;
-    }
-    .tech-mysql .tech-tool-icon-box {
-      background: rgba(75, 134, 165, 0.1);
-      color: #4B86A5;
-    }
-    .tech-postgres .tech-tool-icon-box {
-      background: rgba(75, 134, 165, 0.1);
-      color: #3d6f8a;
-    }
-    .tech-sqlite .tech-tool-icon-box {
-      background: rgba(75, 134, 165, 0.1);
-      color: #4B86A5;
-    }
-    .tech-html .tech-tool-icon-box {
-      background: #fef2f2;
-      color: #dc2626;
-      font-weight: 800;
-      font-family: sans-serif;
-      font-size: 1.25rem;
-    }
-    .tech-css .tech-tool-icon-box {
-      background: rgba(75, 134, 165, 0.1);
-      color: #4B86A5;
-      font-weight: 800;
-      font-family: sans-serif;
-      font-size: 1.25rem;
-    }
-    .tech-js .tech-tool-icon-box {
-      background: #fefce8;
-      color: #d97706;
-      font-weight: 800;
-      font-family: monospace;
-      font-size: 1.15rem;
-    }
-    .tech-docker .tech-tool-icon-box {
-      background: #f0f9ff;
-      color: #0284c7;
-    }
-    .tech-redis .tech-tool-icon-box {
-      background: #fef2f2;
-      color: #dc2626;
-    }
-    .tech-default .tech-tool-icon-box {
-      background: var(--bg-alt);
-      color: var(--t2);
-    }
-
-    /* Action Buttons in Sidebar */
-    .sidebar-actions {
-      display: grid;
-      gap: 0.75rem;
-    }
-    .btn-visit-live {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: #1e293b;
-      color: #ffffff;
-      padding: 0.85rem 1.25rem;
-      border-radius: 10px;
-      font-family: var(--ff-h);
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .btn-visit-live:hover {
-      background: #0f172a;
-      transform: translateY(-2px);
-      color: #ffffff;
-    }
-    .btn-back-works {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: var(--bg-card);
-      color: var(--t2);
-      border: 1px solid var(--bdr);
-      padding: 0.85rem 1.25rem;
-      border-radius: 10px;
-      font-family: var(--ff-h);
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-back-works:hover {
-      background: var(--bg-card-h);
-      border-color: var(--bdr-h);
-      color: var(--t1);
-    }
-
-    /* Need a Similar Platform Card */
-    .similar-platform-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--bdr);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-    }
-    .similar-card-title {
-      font-family: var(--ff-h);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--t1);
-      margin-bottom: 0.5rem;
-    }
-    .similar-card-desc {
-      font-size: 0.88rem;
-      color: var(--t3);
-      line-height: 1.55;
-      margin-bottom: 1.25rem;
-    }
-    .btn-get-touch {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #1e293b;
-      color: #ffffff;
-      padding: 0.65rem 1.5rem;
-      border-radius: 8px;
-      font-family: var(--ff-h);
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-    .btn-get-touch:hover {
-      background: #0f172a;
-      color: #ffffff;
-    }
-
-    /* ─── Lightbox Modal for Screenshots ─── */
-    .lightbox-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(8px);
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .lightbox-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .lightbox-content {
-      position: relative;
-      max-width: 960px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .lightbox-content img {
-      max-width: 100%;
-      max-height: 82vh;
-      border-radius: 12px;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .lightbox-caption {
-      color: #e2e8f0;
-      font-size: 0.95rem;
-      margin-top: 0.75rem;
-      text-align: center;
-    }
-    .lightbox-close {
-      position: absolute;
-      top: -45px;
-      right: 0;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 2rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 0.25rem;
-    }
-  </style>
 </head>
-<body>
+<body class="editorial-page project-detail-page-body">
 
   <!-- ── Shared Navigation Bar & Mobile Drawer ── -->
   <?php \App\Core\View::partial('navbar', ['active_page' => 'projects']); ?>
 
-  <!-- ─── Top Dark Tech Hero Banner ────────────────────────────── -->
-  <section class="project-hero-banner">
-    <div class="container">
-      <div class="project-hero-breadcrumbs">
+  <!-- ─── Light Paper Editorial Case Study Hero ──────────────── -->
+  <section class="ed-page-hero" aria-label="Project Case Study Header">
+    <div class="ed-wrap">
+      <nav class="ed-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
-        <span class="crumb-sep">/</span>
-        <a href="/#projects">Works</a>
-        <span class="crumb-sep">/</span>
-        <span class="crumb-active"><?= htmlspecialchars($project['title']) ?></span>
-      </div>
+        <span>/</span>
+        <a href="/projects">Works</a>
+        <span>/</span>
+        <span><?= htmlspecialchars($project['title'] ?? $title) ?></span>
+      </nav>
 
-      <div class="project-hero-tags">
-        <span class="project-tag-pill tag-category"><?= htmlspecialchars($categoryBadge) ?></span>
+      <div class="ed-case-tags">
+        <span class="ed-case-pill-dark"><?= htmlspecialchars($categoryBadge) ?></span>
         <?php if (!empty($officialSite)): ?>
-        <span class="project-tag-pill tag-domain"><?= htmlspecialchars($officialSite) ?></span>
+        <span class="ed-case-pill-light"><?= htmlspecialchars($officialSite) ?></span>
         <?php endif; ?>
       </div>
 
-      <h1 class="project-hero-title">
-        <?= htmlspecialchars($project['title']) ?>
+      <h1 class="ed-case-hero-title">
+        <?= htmlspecialchars($project['title'] ?? $title) ?>
       </h1>
 
-      <?php if (!empty($clientName) || !empty($officialSite) || (!empty($liveUrl) && $liveUrl !== '#')): ?>
-      <div class="project-hero-meta">
+      <?php if (!empty($clientName) || !empty($officialSite) || (!empty($liveUrl) && $liveUrl !== '#') || !empty($location)): ?>
+      <div class="ed-case-hero-meta">
         <?php if (!empty($clientName)): ?>
-        <div>Client: <strong><?= htmlspecialchars($clientName) ?></strong></div>
+        <div><span class="ed-case-meta-k">CLIENT</span> <strong><?= htmlspecialchars($clientName) ?></strong></div>
+        <?php endif; ?>
+        <?php if (!empty($location)): ?>
+        <div><span class="ed-case-meta-k">LOCATION</span> <strong><?= htmlspecialchars($location) ?></strong></div>
         <?php endif; ?>
         <?php if (!empty($officialSite)): ?>
-        <div>Official Site: <a href="https://<?= htmlspecialchars($officialSite) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($officialSite) ?></a></div>
+        <div><span class="ed-case-meta-k">OFFICIAL SITE</span> <a href="https://<?= htmlspecialchars($officialSite) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($officialSite) ?> ↗</a></div>
         <?php elseif (!empty($liveUrl) && $liveUrl !== '#'): ?>
-        <div>Live Preview: <a href="<?= htmlspecialchars($liveUrl) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars(parse_url($liveUrl, PHP_URL_HOST) ?: 'Live Demo') ?></a></div>
+        <div><span class="ed-case-meta-k">LIVE PREVIEW</span> <a href="<?= htmlspecialchars($liveUrl) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars(parse_url($liveUrl, PHP_URL_HOST) ?: 'Live Demo') ?> ↗</a></div>
         <?php endif; ?>
       </div>
       <?php endif; ?>
     </div>
   </section>
 
-  <!-- ─── Main Details 2-Column Section ────────────────────────── -->
-  <main class="project-body-section">
-    <div class="container">
-      <div class="project-body-grid">
+  <!-- ─── Main Details 2-Column Editorial Section (#000000) ──────── -->
+  <main class="ed-case-section">
+    <div class="ed-wrap">
+      <div class="ed-case-grid">
 
         <!-- Left Column: Primary Content -->
-        <div class="project-main-col">
+        <div class="ed-case-main">
           <!-- Main Hero Showcase Screenshot -->
-          <div class="project-main-showcase">
-            <img src="/<?= ltrim(htmlspecialchars($project['image']), '/') ?>" alt="<?= htmlspecialchars($project['title']) ?>" onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
+          <div class="ed-case-showcase">
+            <img src="/<?= ltrim(htmlspecialchars($project['image'] ?? 'images/projectcard1.jpg'), '/') ?>" alt="<?= htmlspecialchars($project['title'] ?? $title) ?>" onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
           </div>
 
           <!-- Section 1: Project Introduction -->
-          <section class="project-sec-block">
-            <h2 class="project-sec-heading">Project Introduction</h2>
-            <p class="project-intro-text">
+          <section class="ed-case-block">
+            <span class="ed-kicker"><span class="ed-dot"></span> (01 / PROJECT INTRODUCTION)</span>
+            <h2 class="ed-case-heading">Architecture &amp; Overview</h2>
+            <p class="ed-case-intro">
               <?= nl2br(htmlspecialchars($description)) ?>
             </p>
           </section>
 
           <!-- Section 2: Core Features & System Capabilities -->
           <?php if (!empty($features)): ?>
-          <section class="project-sec-block">
-            <h2 class="project-sec-heading">Core Features &amp; System Capabilities</h2>
-            <ul class="project-features-list">
+          <section class="ed-case-block">
+            <span class="ed-kicker"><span class="ed-dot"></span> (02 / SYSTEM CAPABILITIES)</span>
+            <h2 class="ed-case-heading">Core Features</h2>
+            <ul class="ed-case-features">
               <?php foreach ($features as $f): ?>
               <li>
-                <i class="bx bx-check-circle" aria-hidden="true"></i>
+                <span class="ed-check-mini" aria-hidden="true"><i class="bx bx-check"></i></span>
                 <span><?= htmlspecialchars($f) ?></span>
               </li>
               <?php endforeach; ?>
@@ -726,18 +177,18 @@ if (!function_exists('getTechBadgeInfo')) {
 
           <!-- Section 3: Demo Screenshots & Application Interface -->
           <?php if (!empty($screenshots)): ?>
-          <section class="project-sec-block">
-            <span class="project-sec-subheading">SYSTEM PREVIEWS &amp; UI WALKTHROUGH</span>
-            <h2 class="project-sec-heading">Demo Screenshots &amp; Application Interface</h2>
+          <section class="ed-case-block">
+            <span class="ed-kicker"><span class="ed-dot"></span> (03 / SYSTEM PREVIEWS &amp; UI WALKTHROUGH)</span>
+            <h2 class="ed-case-heading">Demo Screenshots</h2>
 
-            <div class="project-screenshots-grid">
-              <?php foreach ($screenshots as $s): 
+            <div class="ed-screenshots-grid">
+              <?php foreach ($screenshots as $s):
                 $sSrc = '/' . ltrim(htmlspecialchars($s['src']), '/');
                 $sTitle = htmlspecialchars($s['title'] ?? 'Interface Preview');
               ?>
-              <div class="screenshot-thumb-card" onclick="openLightbox('<?= $sSrc ?>', '<?= addslashes($sTitle) ?>')">
+              <div class="ed-shot-card" onclick="openLightbox('<?= $sSrc ?>', '<?= addslashes($sTitle) ?>')">
                 <img src="<?= $sSrc ?>" alt="<?= $sTitle ?>" loading="lazy" />
-                <div class="screenshot-zoom-pill">
+                <div class="ed-shot-zoom">
                   <span>Zoom</span>
                   <i class="bx bx-expand-alt" aria-hidden="true"></i>
                 </div>
@@ -747,102 +198,105 @@ if (!function_exists('getTechBadgeInfo')) {
           </section>
           <?php endif; ?>
 
-          <!-- Section 4: Business Impact & Results (Optional) -->
+          <!-- Section 4: Business Impact & Results -->
           <?php if (!empty($impact)): ?>
-          <section class="project-sec-block">
-            <h2 class="project-sec-heading">Business Impact &amp; Results</h2>
-            <div class="project-impact-box">
+          <section class="ed-case-block">
+            <span class="ed-kicker"><span class="ed-dot"></span> (04 / OUTCOMES)</span>
+            <h2 class="ed-case-heading">Business Impact &amp; Results</h2>
+            <div class="ed-impact-box">
               <p><?= nl2br(htmlspecialchars($impact)) ?></p>
             </div>
           </section>
           <?php endif; ?>
         </div>
 
-        <!-- Right Column: Sticky Sidebar -->
-        <aside class="project-sidebar">
-          
-          <!-- Project Overview Card -->
-          <div class="project-overview-card">
-            <h3 class="sidebar-card-title">Project Overview</h3>
+        <!-- Right Column: Sticky Editorial Sidebar -->
+        <aside class="ed-case-sidebar" aria-label="Project details sidebar">
 
-            <div class="overview-meta-list">
-              <div class="overview-meta-item">
-                <span class="meta-label">PROJECT CATEGORY</span>
-                <span class="meta-val"><?= htmlspecialchars(!empty($category) ? $category : 'Software Engineering') ?></span>
+          <!-- Project Overview Card -->
+          <div class="ed-side-box">
+            <span class="ed-kicker"><span class="ed-dot"></span> (PROJECT OVERVIEW)</span>
+
+            <div class="ed-overview-list">
+              <div class="ed-overview-item">
+                <span class="ed-overview-label">PROJECT CATEGORY</span>
+                <span class="ed-overview-val"><?= htmlspecialchars(!empty($category) ? $category : 'Software Engineering') ?></span>
               </div>
 
               <?php if (!empty($clientName)): ?>
-              <div class="overview-meta-item">
-                <span class="meta-label">ORGANIZATION / CLIENT</span>
-                <span class="meta-val"><?= htmlspecialchars($clientName) ?></span>
+              <div class="ed-overview-item">
+                <span class="ed-overview-label">ORGANIZATION / CLIENT</span>
+                <span class="ed-overview-val"><?= htmlspecialchars($clientName) ?></span>
               </div>
               <?php endif; ?>
 
               <?php if (!empty($officialSite)): ?>
-              <div class="overview-meta-item">
-                <span class="meta-label">OFFICIAL SITE</span>
-                <a href="https://<?= htmlspecialchars($officialSite) ?>" target="_blank" rel="noopener noreferrer" class="meta-val">
-                  <?= htmlspecialchars($officialSite) ?>
+              <div class="ed-overview-item">
+                <span class="ed-overview-label">OFFICIAL SITE</span>
+                <a href="https://<?= htmlspecialchars($officialSite) ?>" target="_blank" rel="noopener noreferrer" class="ed-overview-val ed-overview-link">
+                  <?= htmlspecialchars($officialSite) ?> ↗
                 </a>
               </div>
               <?php endif; ?>
 
               <?php if (!empty($location)): ?>
-              <div class="overview-meta-item">
-                <span class="meta-label">LOCATION</span>
-                <span class="meta-val"><?= htmlspecialchars($location) ?></span>
+              <div class="ed-overview-item">
+                <span class="ed-overview-label">LOCATION</span>
+                <span class="ed-overview-val"><?= htmlspecialchars($location) ?></span>
               </div>
               <?php endif; ?>
             </div>
 
-            <hr class="sidebar-divider" />
+            <div class="ed-side-divider"></div>
 
             <!-- Technologies Utilized -->
-            <div class="tech-utilized-block">
-              <div class="tech-utilized-header">
-                <span class="tech-utilized-title">TECHNOLOGIES UTILIZED</span>
-                <span class="tech-tools-count"><?= count($skills) ?> TOOLS</span>
+            <div class="ed-tech-block">
+              <div class="ed-tech-head">
+                <span class="ed-overview-label" style="margin-bottom:0;">TECHNOLOGIES UTILIZED</span>
+                <span class="ed-index-stamp"><?= count($skills) ?> TOOLS</span>
               </div>
 
-              <div class="tech-tools-grid">
-                <?php foreach ($skills as $skill): 
+              <div class="ed-case-skills">
+                <?php foreach ($skills as $skill):
                   $t = getTechBadgeInfo($skill);
                 ?>
-                <div class="tech-tool-badge <?= $t['badge_class'] ?>">
-                  <div class="tech-tool-icon-box">
-                    <?php if ($t['is_text']): ?>
-                      <span><?= htmlspecialchars($t['symbol']) ?></span>
-                    <?php else: ?>
-                      <i class="bx <?= htmlspecialchars($t['icon']) ?>" aria-hidden="true"></i>
-                    <?php endif; ?>
-                  </div>
-                  <span class="tech-tool-name"><?= htmlspecialchars($t['name']) ?></span>
-                </div>
+                <span class="ed-skill-chip ed-chip-sm">
+                  <?php if ($t['is_text']): ?>
+                    <span class="ed-chip-mono"><?= htmlspecialchars($t['symbol']) ?></span>
+                  <?php else: ?>
+                    <i class="bx <?= htmlspecialchars($t['icon']) ?>" aria-hidden="true"></i>
+                  <?php endif; ?>
+                  <?= htmlspecialchars($t['name']) ?>
+                </span>
                 <?php endforeach; ?>
               </div>
             </div>
 
             <!-- Action Buttons -->
-            <div class="sidebar-actions">
-              <a href="<?= htmlspecialchars($liveUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn-visit-live">
+            <div class="ed-side-actions">
+              <?php if (!empty($liveUrl) && $liveUrl !== '#'): ?>
+              <a href="<?= htmlspecialchars($liveUrl) ?>" target="_blank" rel="noopener noreferrer" class="ed-pill-btn ed-pill-white" style="width:100%;">
                 <span>Visit Live System</span>
-                <i class="bx bx-link-external" aria-hidden="true"></i>
+                <span class="ed-arrow" aria-hidden="true">↗</span>
               </a>
+              <?php endif; ?>
 
-              <a href="/#projects" class="btn-back-works">
+              <a href="/projects" class="ed-pill-btn ed-pill-outline" style="width:100%;">
                 <span>&larr; Back to Works</span>
               </a>
             </div>
           </div>
 
-          <!-- Need a Similar Platform Card -->
-          <div class="similar-platform-card">
-            <h4 class="similar-card-title">Need a Similar Platform?</h4>
-            <p class="similar-card-desc">
+          <!-- Light Paper Inquiry Card -->
+          <div class="ed-side-paper">
+            <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (CUSTOM BUILD)</span>
+            <h3 class="ed-side-paper-title">Need a Similar Platform?</h3>
+            <p class="ed-side-paper-desc">
               We can architect and engineer a custom system tailored for your business workflow.
             </p>
-            <a href="/#contact" class="btn-get-touch">
-              Get in Touch
+            <a href="/#contact" class="ed-pill-btn ed-pill-ink">
+              <span>Get in Touch</span>
+              <span class="ed-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -859,11 +313,11 @@ if (!function_exists('getTechBadgeInfo')) {
   <script src="/js/app.js"></script>
 
   <!-- ─── Interactive Lightbox for Screenshot Preview ─────────── -->
-  <div class="lightbox-backdrop" id="lightboxModal" onclick="closeLightbox(event)">
-    <div class="lightbox-content">
-      <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close preview">&times;</button>
+  <div class="lightbox-backdrop ed-lightbox" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-content ed-lightbox-content">
+      <button type="button" class="lightbox-close ed-lightbox-close" onclick="closeLightbox(event)" aria-label="Close preview">&times;</button>
       <img id="lightboxImg" src="" alt="Screenshot Full View" />
-      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-caption ed-lightbox-caption" id="lightboxCaption"></div>
     </div>
   </div>
 

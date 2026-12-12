@@ -23,145 +23,165 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/experience.css" />
 </head>
-<body class="experience-page-body">
+<body class="editorial-page experience-page-body">
 
   <!-- ── Shared Navigation Bar & Mobile Drawer ── -->
   <?php \App\Core\View::partial('navbar', ['active_page' => 'experience']); ?>
 
-  <div class="experience-page-wrapper">
+  <?php
+    $roleCount = count($experiences ?? []);
+    $honorCount = count($awards ?? []) + count($certificates ?? []);
+  ?>
 
-    <section class="exp-hero-banner" id="heroBanner">
-      <div class="exp-hero-overlay"></div>
-      <div class="exp-hero-content">
-        <h1 class="exp-hero-title">Career Journey &amp; Awards</h1>
-        <p class="exp-hero-subtitle">
-          My professional background, work experience, and milestones.
-        </p>
-      </div>
-    </section>
+  <!-- ── Light Paper Editorial Hero ── -->
+  <section class="ed-page-hero" aria-label="Experience and Awards">
+    <div class="ed-wrap">
+      <nav class="ed-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Portfolio</a>
+        <span>/</span>
+        <span>Experience &amp; Awards</span>
+      </nav>
 
-    <!-- ── 1. Full Working History (Timeline) ── -->
-    <section class="exp-full-section" id="timeline">
-      <div class="container">
-
-        <div class="section-heading-block">
-          <span class="section-tag"></span>
-          <h2 class="section-main-title">
-            Journey of <span class="gradient-text">Working</span>
-          </h2>
-          <p class="section-subtitle">
-            A chronological timeline of my professional roles, projects, and work experience.
+      <div class="ed-page-hero-row">
+        <div>
+          <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (01 / CAREER &amp; RECOGNITIONS)</span>
+          <h1 class="ed-page-title">
+            <span>CAREER JOURNEY</span>
+            <span class="ed-muted-ink">&amp; AWARDS</span>
+          </h1>
+          <p class="ed-page-subtitle">
+            My professional roles, technical leadership, and verified certifications &amp; honors.
           </p>
         </div>
 
-        <div class="serpentine-timeline exp-full-tree">
-          <?php if (!empty($experiences)): ?>
-            <?php foreach ($experiences as $index => $exp): 
-              $isEven = ($index % 2 !== 0);
-              $stepNum = $index + 1;
-              $hasNext = isset($experiences[$index + 1]);
-            ?>
-              <div class="serpentine-block <?= $isEven ? 'block-right' : 'block-left' ?>">
-                
-                <!-- Numbered Circle Node -->
-                <div class="serpentine-node"><?= $stepNum ?></div>
+        <div class="ed-page-stamp">
+          <span>[<?= str_pad((string)$roleCount, 2, '0', STR_PAD_LEFT) ?> ROLES &middot; <?= str_pad((string)$honorCount, 2, '0', STR_PAD_LEFT) ?> HONORS]</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <!-- Main Content -->
-                <div class="serpentine-content">
-                  <h3 class="serpentine-role"><?= htmlspecialchars($exp['role']) ?></h3>
-                  <div class="serpentine-company"><?= htmlspecialchars($exp['company']) ?></div>
-                  <div class="serpentine-meta"><?= htmlspecialchars($exp['period']) ?>, <?= htmlspecialchars($exp['location']) ?></div>
-                  
-                  <p class="serpentine-desc"><?= htmlspecialchars($exp['description']) ?></p>
+  <!-- ── Black Meta Bar ── -->
+  <div class="eh-meta-bar-wrap">
+    <div class="eh-meta-bar">
+      <div class="eh-bar-est">KATHMANDU <span class="eh-bar-muted">NEPAL</span></div>
+      <a href="#timeline" class="eh-bar-scroll">
+        <span>TIMELINE &amp; HONORS</span>
+        <span class="eh-scroll-disc" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none">
+            <path d="M7 2.5V11.5M7 11.5L3.2 7.7M7 11.5L10.8 7.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+      <div class="eh-bar-details">LIVE IN DETAILS</div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ── 1. Full Working History (Editorial Career Ledger) ── -->
+    <section class="ed-section ed-section-dark" id="timeline" aria-label="Career Ledger">
+      <div class="ed-wrap">
+        <div class="ed-sec-head">
+          <div class="ed-sec-head-left">
+            <span class="ed-kicker"><span class="ed-dot"></span> (01 / WORKING HISTORY)</span>
+            <h2 class="ed-sec-title">JOURNEY OF <span class="ed-muted">WORKING</span></h2>
+          </div>
+          <p class="ed-sec-note">
+            A chronological ledger of my professional roles, engineering leadership, and shipped work.
+          </p>
+        </div>
+
+        <div class="ed-ledger">
+          <?php if (!empty($experiences)): ?>
+            <?php foreach ($experiences as $index => $exp):
+              $num = str_pad((string)($index + 1), 2, '0', STR_PAD_LEFT);
+            ?>
+              <article class="ed-ledger-row">
+                <div class="ed-ledger-num"><?= $num ?></div>
+
+                <div class="ed-ledger-role-col">
+                  <h3 class="ed-ledger-role"><?= htmlspecialchars($exp['role'] ?? '') ?></h3>
+                  <div class="ed-ledger-meta-row">
+                    <span class="ed-company-tag"><?= htmlspecialchars($exp['company'] ?? '') ?></span>
+                    <span class="ed-ledger-period"><?= htmlspecialchars($exp['period'] ?? '') ?> &middot; <?= htmlspecialchars($exp['location'] ?? '') ?></span>
+                  </div>
+                </div>
+
+                <div class="ed-ledger-detail-col">
+                  <p class="ed-ledger-desc"><?= htmlspecialchars($exp['description'] ?? '') ?></p>
+
+                  <?php if (!empty($exp['responsibilities_array'])): ?>
+                    <ul class="ed-ledger-bullets">
+                      <?php foreach ($exp['responsibilities_array'] as $resp): ?>
+                        <li><?= htmlspecialchars($resp) ?></li>
+                      <?php endforeach; ?>
+                    </ul>
+                  <?php endif; ?>
 
                   <?php if (!empty($exp['skills_array'])): ?>
-                    <div class="exp-tech-tags" aria-label="Skills">
+                    <div class="ed-ledger-skills" aria-label="Skills">
                       <?php foreach ($exp['skills_array'] as $skill): ?>
-                        <span class="exp-tech-tag"><?= htmlspecialchars($skill) ?></span>
+                        <span class="ed-skill-chip"><?= htmlspecialchars($skill) ?></span>
                       <?php endforeach; ?>
                     </div>
                   <?php endif; ?>
                 </div>
-
-                <!-- Connecting Serpentine Turns -->
-                <?php if ($hasNext): ?>
-                  <?php if (!$isEven): ?>
-                    <div class="serpentine-turn turn-left-to-right" aria-hidden="true">
-                      <div class="turn-corner-left"></div>
-                      <div class="turn-bar"></div>
-                      <div class="turn-corner-right"></div>
-                    </div>
-                  <?php else: ?>
-                    <div class="serpentine-turn turn-right-to-left" aria-hidden="true">
-                      <div class="turn-corner-right"></div>
-                      <div class="turn-bar"></div>
-                      <div class="turn-corner-left"></div>
-                    </div>
-                  <?php endif; ?>
-                <?php endif; ?>
-
-              </div>
+              </article>
             <?php endforeach; ?>
           <?php endif; ?>
         </div>
-
       </div>
     </section>
 
-    <!-- ── 2. Awards & Gallery Section ── -->
-    <section class="awards-gallery-section" id="awards">
-      <div class="container">
-
-        <div class="section-heading-block">
-          <span class="section-tag">Recognitions &amp; Achievements</span>
-          <h2 class="section-main-title">
-            Awards &amp; <span class="gradient-text">Honors Gallery</span>
-          </h2>
-          <p class="section-subtitle">
-            Awards, honors, and certificates earned along the way.
+    <!-- ── 2. Awards & Certificates Gallery ── -->
+    <section class="ed-section ed-section-dark" id="awards" aria-label="Awards and Honors">
+      <div class="ed-wrap">
+        <div class="ed-sec-head">
+          <div class="ed-sec-head-left">
+            <span class="ed-kicker"><span class="ed-dot"></span> (02 / RECOGNITIONS)</span>
+            <h2 class="ed-sec-title">AWARDS &amp; <span class="ed-muted">HONORS</span></h2>
+          </div>
+          <p class="ed-sec-note">
+            Awards, honors, and technical certifications earned along the way.
           </p>
         </div>
 
-        <div class="awards-gallery-grid">
+        <div class="ed-awards-grid">
           <?php if (!empty($awards)): ?>
             <?php foreach ($awards as $award): ?>
-              <article class="award-card">
-                <div class="award-image-wrap">
-                  <img src="/<?= ltrim(htmlspecialchars($award['image'] ?: 'images/projectcard1.jpg'), '/') ?>" 
-                       alt="<?= htmlspecialchars($award['title']) ?>" 
-                       loading="lazy" 
+              <article class="ed-award-card">
+                <div class="ed-award-media">
+                  <img src="/<?= ltrim(htmlspecialchars($award['image'] ?: 'images/projectcard1.jpg'), '/') ?>"
+                       alt="<?= htmlspecialchars($award['title'] ?? '') ?>"
+                       loading="lazy"
                        onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-                  <div class="award-image-overlay"></div>
-                  
                   <?php if (!empty($award['date'])): ?>
-                    <span class="award-year-badge"><?= htmlspecialchars($award['date']) ?></span>
+                    <span class="ed-award-badge">[<?= htmlspecialchars($award['date']) ?>]</span>
                   <?php endif; ?>
                 </div>
 
-                <div class="award-body">
+                <div class="ed-award-body">
                   <?php if (!empty($award['issuer'])): ?>
-                    <div class="award-issuer">
-                      <i class="bx bx-award"></i>
-                      <span><?= htmlspecialchars($award['issuer']) ?></span>
-                    </div>
+                    <div class="ed-award-issuer"><?= htmlspecialchars($award['issuer']) ?></div>
                   <?php endif; ?>
 
-                  <h3 class="award-title"><?= htmlspecialchars($award['title']) ?></h3>
-                  
-                  <p class="award-description">
-                    <?= htmlspecialchars($award['description'] ?? '') ?>
-                  </p>
+                  <h3 class="ed-award-title"><?= htmlspecialchars($award['title'] ?? '') ?></h3>
+
+                  <?php if (!empty($award['description'])): ?>
+                    <p class="ed-award-desc"><?= htmlspecialchars($award['description']) ?></p>
+                  <?php endif; ?>
                 </div>
               </article>
             <?php endforeach; ?>
           <?php endif; ?>
 
           <?php foreach ($certificates ?? [] as $certificate): ?>
-            <article class="award-card certificate-card">
-              <div class="award-image-wrap">
+            <article class="ed-award-card">
+              <div class="ed-award-media">
                 <?php if ($certificate['type'] === 'pdf'): ?>
                   <iframe
-                    class="award-pdf-preview"
+                    class="ed-award-pdf"
                     src="<?= htmlspecialchars($certificate['url']) ?>#page=1&toolbar=0&navpanes=0"
                     title="<?= htmlspecialchars($certificate['title']) ?> certificate preview"
                     loading="lazy"
@@ -173,51 +193,53 @@
                          loading="lazy" />
                   </a>
                 <?php endif; ?>
+                <span class="ed-award-badge">[CERT]</span>
               </div>
 
-              <div class="award-body">
-                <h3 class="award-title"><?= htmlspecialchars($certificate['title']) ?></h3>
-                <a class="award-certificate-link"
+              <div class="ed-award-body">
+                <h3 class="ed-award-title"><?= htmlspecialchars($certificate['title']) ?></h3>
+                <a class="ed-text-link ed-award-link"
                    href="<?= htmlspecialchars($certificate['url']) ?>"
                    target="_blank"
                    rel="noopener noreferrer">
-                  <span>View Certificate</span>
-                  <i class="bx bx-link-external" aria-hidden="true"></i>
+                  <span>View Certificate ↗</span>
                 </a>
               </div>
             </article>
           <?php endforeach; ?>
         </div>
-
       </div>
     </section>
 
-    <!-- ── Call To Action Banner ── -->
-    <section class="exp-cta-section">
-      <div class="container">
-        <div class="exp-cta-card">
-          <div class="exp-cta-content">
-            <span class="exp-cta-tag">Ready for Collaboration</span>
-            <h2>Let's Build Great Software Together</h2>
-            <p>
-              Looking for a Full Stack Developer, backend specialist, or tech partner for your next venture? Let's talk.
-            </p>
+    <!-- ── 3. Editorial Call To Action Panel ── -->
+    <section class="ed-section ed-section-dark" aria-label="Collaboration CTA">
+      <div class="ed-wrap">
+        <div class="ed-cta-panel">
+          <div class="ed-cta-left">
+            <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (READY FOR COLLABORATION)</span>
+            <h2 class="ed-cta-heading">LET’S BUILD GREAT SOFTWARE TOGETHER.</h2>
           </div>
-          <div class="exp-cta-buttons">
-            <a href="/#contact" class="btn btn-primary">
-              <span>Discuss a Project</span>
-              <i class="bx bx-right-arrow-alt"></i>
-            </a>
-            <a href="/pdf/AWS1.pdf" download class="btn btn-secondary">
-              <i class="bx bx-download"></i>
-              <span>Download CV</span>
-            </a>
+
+          <div class="ed-cta-right">
+            <p class="ed-cta-desc">
+              Looking for a Full Stack Developer, backend specialist, or engineering partner for your next venture? Let’s talk.
+            </p>
+            <div class="ed-cta-actions">
+              <a href="/#contact" class="ed-pill-btn ed-pill-white">
+                <span>Discuss a Project</span>
+                <span class="ed-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="/certificates/initial.pdf" target="_blank" rel="noopener noreferrer" class="ed-pill-btn ed-pill-outline">
+                <span>View Certificate / CV</span>
+                <span class="ed-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-  </div>
+  </main>
 
   <!-- ── Shared Portfolio Footer ── -->
   <?php \App\Core\View::partial('footer'); ?>

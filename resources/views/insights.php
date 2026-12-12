@@ -23,69 +23,96 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/insights.css" />
 </head>
-<body class="insights-page-body">
+<body class="editorial-page insights-page-body">
 
   <!-- ── Shared Navigation Bar & Mobile Drawer ── -->
   <?php \App\Core\View::partial('navbar', ['active_page' => 'insights']); ?>
 
-  <div class="insights-wrapper">
+  <!-- ── Light Paper Editorial Hero ── -->
+  <section class="ed-page-hero" aria-label="Insights Journal">
+    <div class="ed-wrap">
+      <nav class="ed-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Portfolio</a>
+        <span>/</span>
+        <span>Insights</span>
+      </nav>
 
-    <!-- ══════════════════════════════════════════════════════════
-         1. HERO SECTION (RELATED BACKGROUND IMAGE WITH INSIGHTS TITLE)
-         ══════════════════════════════════════════════════════════ -->
-    <section class="insights-hero-banner" id="heroBanner">
-      <div class="insights-hero-overlay"></div>
-      <div class="insights-hero-content">
-        <h1 class="insights-hero-title">Insights</h1>
-        <p class="insights-hero-subtitle">
-          Practical articles on backend development, databases, and software solutions.
-        </p>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════
-         2. BLOG LISTING GRID (ONLY IMAGE AND TITLE ON CARDS)
-         ══════════════════════════════════════════════════════════ -->
-    <main class="insights-main-section">
-      <div class="insights-container">
-
-        <div class="insights-section-header">
-          <div class="insights-section-count">
-            <i class="bx bx-layer"></i> All Published Insights (<?= count($posts) ?>)
-          </div>
+      <div class="ed-page-hero-row">
+        <div>
+          <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (JOURNAL &middot; <?= count($posts ?? []) ?> ARTICLES)</span>
+          <h1 class="ed-page-title">
+            <span>ARTICLES &amp;</span>
+            <span class="ed-muted-ink">INSIGHTS</span>
+          </h1>
+          <p class="ed-page-subtitle">
+            Practical engineering notes, system architecture tutorials, and case studies on backend &amp; SaaS building.
+          </p>
         </div>
 
-        <?php if (empty($posts)): ?>
-          <div style="text-align: center; padding: 4rem 1rem; color: var(--color-text-muted);">
-            <i class="bx bx-news" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem; display: block;"></i>
-            <p style="font-size: 1.1rem; font-weight: 500;">No articles published yet</p>
-            <p style="font-size: 0.85rem; margin-top: 0.25rem;">New articles, tutorials, and development notes will appear here soon.</p>
-          </div>
-        <?php else: ?>
-          <div class="insights-cards-grid">
-            <?php foreach ($posts as $post): ?>
-            <a href="/insights/<?= urlencode($post['slug']) ?>" 
-               data-slug="<?= htmlspecialchars($post['slug']) ?>" 
-               class="blog-post-card" 
-               title="<?= htmlspecialchars($post['title']) ?>">
-              <div class="blog-card-image-wrap">
-                <img src="/<?= ltrim(htmlspecialchars($post['image'] ?? 'images/projectcard1.jpg'), '/') ?>" 
-                     alt="<?= htmlspecialchars($post['title']) ?>" 
-                     loading="lazy" 
-                     onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-              </div>
-              <div class="blog-card-content">
-                <h3 class="blog-card-title"><?= htmlspecialchars($post['title']) ?></h3>
-              </div>
-            </a>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
-
+        <div class="ed-page-stamp">
+          <span>[STRATAFLOW · JOURNAL]</span>
+        </div>
       </div>
-    </main>
+    </div>
+  </section>
 
+  <!-- ── Black Meta Bar ── -->
+  <div class="eh-meta-bar-wrap">
+    <div class="eh-meta-bar">
+      <div class="eh-bar-est">TECHNICAL <span class="eh-bar-muted">JOURNAL</span></div>
+      <a href="#insightsList" class="eh-bar-scroll">
+        <span>ALL ARTICLES (<?= count($posts ?? []) ?>)</span>
+        <span class="eh-scroll-disc" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none">
+            <path d="M7 2.5V11.5M7 11.5L3.2 7.7M7 11.5L10.8 7.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+      <div class="eh-bar-details">STRATAFLOW NOTES</div>
+    </div>
   </div>
+
+  <!-- ── Main Editorial Journal Grid (#000000) ── -->
+  <main class="ed-section ed-section-dark" id="insightsList">
+    <div class="ed-wrap">
+
+      <?php if (empty($posts)): ?>
+        <div class="ed-empty-state" style="display:block;">
+          <i class="bx bx-news" aria-hidden="true"></i>
+          <h4>No articles published yet</h4>
+          <p>New articles, tutorials, and development notes will appear here soon.</p>
+        </div>
+      <?php else: ?>
+        <div class="ed-insights-grid">
+          <?php foreach ($posts as $bIdx => $post):
+            $bNum = str_pad((string)($bIdx + 1), 2, '0', STR_PAD_LEFT);
+          ?>
+          <a href="/insights/<?= urlencode($post['slug']) ?>"
+             data-slug="<?= htmlspecialchars($post['slug']) ?>"
+             class="ed-insight-card"
+             title="<?= htmlspecialchars($post['title']) ?>">
+            <div class="ed-insight-media">
+              <img src="/<?= ltrim(htmlspecialchars($post['image'] ?? 'images/projectcard1.jpg'), '/') ?>"
+                   alt="<?= htmlspecialchars($post['title']) ?>"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
+              <span class="ed-round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="ed-insight-body">
+              <span class="ed-insight-meta">[<?= $bNum ?>] &middot; <?= htmlspecialchars($post['category'] ?? 'Engineering') ?> &middot; <?= htmlspecialchars($post['read_time'] ?? '5 min read') ?></span>
+              <h2 class="ed-insight-title"><?= htmlspecialchars($post['title']) ?></h2>
+            </div>
+          </a>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+
+    </div>
+  </main>
 
   <!-- ── Shared Portfolio Footer ── -->
   <?php \App\Core\View::partial('footer'); ?>
