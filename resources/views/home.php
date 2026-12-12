@@ -17,9 +17,9 @@
   ]);
   ?>
 
-  <!-- Inter, Inter Tight, Archivo & Poppins fonts -->
+  <!-- Inter & Poppins fonts -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@100..900&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Boxicons -->
@@ -30,241 +30,111 @@
   <link rel="stylesheet" href="/css/insights.css" />
 </head>
 
-<body class="editorial-home">
+<body>
 
   <!-- ── Shared Navigation Bar & Mobile Drawer ── -->
   <?php \App\Core\View::partial('navbar', ['active_page' => 'home']); ?>
 
   <main>
 
-    <!-- ── Editorial Monochrome Hero Section (Orvante-inspired Layout) ── -->
-    <?php
-      $latestProject = !empty($featured_projects) ? $featured_projects[0] : null;
-      $latestTitle = $latestProject['title'] ?? 'Strataflow Dental';
-      $latestImage = !empty($latestProject['image']) ? '/' . ltrim($latestProject['image'], '/') : '/images/dental_hero.jpg';
-      $latestSlug = !empty($latestProject['slug'])
-        ? $latestProject['slug']
-        : ($latestProject ? \App\Models\FeaturedProject::slugify($latestTitle) : 'oralix-dental-practice-os');
-      $latestUrl = $latestProject ? '/works/' . urlencode($latestSlug) : '#projects';
-      $projectCount = max(10, count($featured_projects ?? []) + count($academic_projects ?? []));
-    ?>
-    <section class="editorial-hero-wrap" id="home" aria-label="Ganga Sagar Joshi Hero">
-      <div class="editorial-hero">
+    <!-- ── Hero Section ── -->
+    <section class="hero-section" id="home">
+      <!-- Decorative background effects -->
+      <div class="hero-ambient-glows" aria-hidden="true">
+        <div class="ambient-glow glow-blue"></div>
+        <div class="ambient-glow glow-purple"></div>
+        <div class="hero-dot-grid"></div>
+      </div>
 
-        <!-- Centerpiece Studio Portrait -->
-        <div class="eh-photo-stage" id="ehPhotoStage">
-          <img
-            id="ehPhoto"
-            class="eh-photo"
-            src="/images/ganga-sagar-joshi-profile.jpeg"
-            alt="Ganga Sagar Joshi — Full Stack Developer and Co-Founder at Strataflow Technologies"
-            fetchpriority="high"
-          />
-        </div>
+      <div class="container hero-container">
 
-        <!-- Top Left Editorial Status Pill -->
-        <div class="eh-role-pill eh-reveal">
-          <span class="eh-dot" aria-hidden="true"></span>
-          <span>Full Stack &amp; Django Engineer</span>
-        </div>
-
-        <!-- Top Right Date Stamp -->
-        <div class="eh-date eh-reveal">
-          <span><?= date('l') ?></span>
-          <span class="eh-date-sub"><?= date('d F Y') ?> · KTM</span>
-        </div>
-
-        <!-- Top Right Primary CTA -->
-        <a href="#contact" class="eh-btn-pill eh-btn-contact eh-reveal" aria-label="Contact Ganga Sagar">
-          <span class="eh-btn-label">Contact Me</span>
-          <span class="eh-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <!-- Display Title -->
-        <div class="eh-title-group">
-          <h1 class="eh-title">
-            <span class="eh-line-mask"><span class="eh-line-inner">GANGA</span></span>
-            <span class="eh-line-mask"><span class="eh-line-inner">SAGAR</span></span>
-          </h1>
-        </div>
-        <div class="eh-year eh-reveal">(’<?= date('y') ?>)</div>
-
-        <!-- About Block -->
-        <div class="eh-about-tag eh-reveal">
-          <span class="eh-dot" aria-hidden="true"></span>
-          <span>(ABOUT)</span>
-        </div>
-        <p class="eh-about-copy eh-reveal">
-          Kathmandu-based Full Stack Developer &amp; Co-Founder at Strataflow Technologies building scalable web systems.
-        </p>
-
-        <div class="eh-cta-row eh-reveal">
-          <a href="#projects" class="eh-btn-pill eh-btn-primary">
-            <span>Explore Projects</span>
-            <span class="eh-arrow" aria-hidden="true">↗</span>
-          </a>
-          <div class="eh-socials" aria-label="Social links">
-            <a href="https://github.com/gangasagar12" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="eh-social-btn">
-              <i class="bx bxl-github" aria-hidden="true"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/ganga-sagar15" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="eh-social-btn">
-              <i class="bx bxl-linkedin" aria-hidden="true"></i>
-            </a>
-            <a href="mailto:info@gangasagar.com.np" aria-label="Email" class="eh-social-btn">
-              <i class="bx bx-envelope" aria-hidden="true"></i>
-            </a>
+        <!-- ── Left: Introduction & Headline ── -->
+        <div class="hero-content">
+          <!-- Availability Tag -->
+          <div class="hero-badge">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Available for new projects &amp; full-time opportunities</span>
           </div>
-        </div>
 
-        <!-- Stats Frame (Dark Stack Card + Studio Photo Card) -->
-        <div class="eh-stats-frame eh-reveal">
-          <div class="eh-stat-dark">
-            <div class="eh-stat-head">
-              <div class="eh-stat-num" data-eh-count="<?= $projectCount ?>" data-eh-suffix="+"><?= $projectCount ?>+</div>
-              <div class="eh-stat-label">Projects Delivered</div>
+          <div class="hero-headings">
+            <p class="hero-greeting">Hello, It's me</p>
+            <h1 class="hero-name">
+              Ganga Sagar <span class="gradient-text">Joshi</span>
+            </h1>
+            <div class="hero-role-line">
+              <span class="role-prefix">I am a </span>
+              <span class="typed-text"></span>
             </div>
+          </div>
 
-            <div class="eh-stack-marks" aria-label="Core technologies">
-              <span class="eh-stack-mark">
-                <svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg>
-                Python
-              </span>
-              <span class="eh-stack-mark">
-                <svg viewBox="0 0 12 12" fill="none"><polygon points="6,1 11,6 6,11 1,6" stroke="currentColor" stroke-width="1.4"/></svg>
-                Django
-              </span>
-              <span class="eh-stack-mark">
-                <svg viewBox="0 0 12 12" fill="none"><path d="M2 10V2h8M2 6h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                REST API
-              </span>
-              <span class="eh-stack-mark">
-                <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2" width="3.2" height="8" fill="currentColor"/><rect x="6.8" y="2" width="3.2" height="8" fill="currentColor" opacity="0.5"/></svg>
-                Postgres
-              </span>
-              <span class="eh-stack-mark">
-                <svg viewBox="0 0 12 12" fill="none"><path d="M1.5 9.5L10.5 2.5L7.5 10.5L5.5 7L1.5 9.5Z" fill="currentColor"/></svg>
-                Docker
-              </span>
-              <span class="eh-stack-mark">
-                <svg viewBox="0 0 12 12" fill="none"><path d="M6 1.5L10.5 10H1.5L6 1.5Z" stroke="currentColor" stroke-width="1.4"/></svg>
-                Linux
-              </span>
-            </div>
+          <p class="hero-description">
+            I'm Ganga Sagar Joshi, a Kathmandu-based Full Stack Developer and Co-Founder of Strataflow Technologies. I build reliable web applications and practical digital products using Python, Django, REST APIs, and modern technologies.
+          </p>
 
-            <a href="#contact" class="eh-stat-cta">
-              <span>Book a call</span>
-              <span aria-hidden="true">↗</span>
+          <!-- Action Buttons -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary hero-btn">
+              <span>Explore Projects</span>
+              <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+            </a>
+            <a href="pdf/AWS1.pdf" download class="btn btn-secondary hero-btn">
+              <i class="bx bx-download" aria-hidden="true"></i>
+              <span>Download CV</span>
             </a>
           </div>
 
-          <div class="eh-stat-photo">
-            <img src="/images/dental_hero.jpg" alt="Production software engineering preview" loading="eager" onerror="this.src='/images/projectcard1.jpg'" />
-            <div class="eh-feed-top">
-              <span>BCA · KCC</span>
-              <span>KTM/NP</span>
+          <!-- Social Links -->
+          <div class="hero-social-block">
+            <span class="social-caption">Connect with me:</span>
+            <div class="hero-social-links">
+              <a href="https://github.com/gangasagar12" aria-label="GitHub Profile" target="_blank"
+                rel="noopener noreferrer" class="social-icon">
+                <i class="bx bxl-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/ganga-sagar15" aria-label="LinkedIn Profile" target="_blank"
+                rel="noopener noreferrer" class="social-icon">
+                <i class="bx bxl-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.facebook.com/ganga.sagar.joshi.2025/directory_links" aria-label="Facebook Profile"
+                target="_blank" rel="noopener noreferrer" class="social-icon">
+                <i class="bx bxl-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/ganga_sagar_joshi/" aria-label="Instagram Profile" target="_blank"
+                rel="noopener noreferrer" class="social-icon">
+                <i class="bx bxl-instagram" aria-hidden="true"></i>
+              </a>
             </div>
-            <div class="eh-feed-bottom">
-              <div class="eh-stat-num" data-eh-count="2" data-eh-suffix="+">2+</div>
-              <div class="eh-stat-caption">Years building production SaaS &amp; APIs</div>
+          </div>
+
+          <!-- Highlights bar -->
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-val">2+</span>
+              <span class="highlight-txt">Years Coding</span>
+            </div>
+            <div class="highlight-separator" aria-hidden="true"></div>
+            <div class="highlight-item">
+              <span class="highlight-val">BCA</span>
+              <span class="highlight-txt">Kantipur City College</span>
+            </div>
+            <div class="highlight-separator" aria-hidden="true"></div>
+            <div class="highlight-item">
+              <span class="highlight-val">10+</span>
+              <span class="highlight-txt">Project Completed</span>
             </div>
           </div>
-        </div>
-
-        <!-- Dark Glass Brand Plate over Portrait -->
-        <div class="eh-brand-plate eh-reveal" aria-label="Ganga Sagar Joshi Brand Plate">
-          <div class="eh-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 28 24" fill="none">
-              <polygon points="12,2 2,22 14,22" fill="#FFFFFF"/>
-              <polygon points="16,2 26,22 18,22 14,13.5" fill="rgba(255,255,255,0.58)"/>
-            </svg>
-          </div>
-          <div class="eh-brand-wordmark">STRATAFLOW</div>
-          <div class="eh-plate-menu" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-
-        <!-- Tech Wordmarks across Portrait Bottom -->
-        <div class="eh-logos eh-reveal" aria-label="Primary engineering stack">
-          <span class="eh-logo-item">
-            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M8 2v12" stroke="currentColor" stroke-width="1.4"/></svg>
-            Python
-          </span>
-          <span class="eh-logo-sep" aria-hidden="true"></span>
-          <span class="eh-logo-item">
-            <svg viewBox="0 0 16 16" fill="none"><path d="M2 4l6-2 6 2v8l-6 2-6-2V4z" stroke="currentColor" stroke-width="1.5"/><path d="M8 2v12" stroke="currentColor" stroke-width="1.3"/></svg>
-            Django
-          </span>
-          <span class="eh-logo-sep" aria-hidden="true"></span>
-          <span class="eh-logo-item">
-            <svg viewBox="0 0 16 16" fill="none"><polygon points="8,1.5 14.5,13.5 8,10.5 1.5,13.5" fill="currentColor"/></svg>
-            PostgreSQL
-          </span>
-        </div>
-
-        <!-- Right Column: Frosted Badge Pill -->
-        <div class="eh-growth-pill eh-reveal">
-          <span class="eh-check-disc" aria-hidden="true">
-            <svg viewBox="0 0 14 14" fill="none">
-              <path d="M3 7.2L5.7 9.9L11.2 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span>Co-Founder</span>
-        </div>
-
-        <!-- Right Column: Availability -->
-        <div class="eh-availability eh-reveal">
-          <div>Available now</div>
-          <div class="eh-avail-line2">
-            <span class="eh-dot" aria-hidden="true"></span>
-            <span>for projects</span>
-          </div>
-        </div>
-
-        <!-- Right Column: Featured Work Card -->
-        <div class="eh-featured-block eh-reveal">
-          <div class="eh-featured-kicker">Featured Work</div>
-          <div class="eh-featured-header">
-            <span class="eh-featured-title"><?= htmlspecialchars($latestTitle) ?></span>
-            <span class="eh-featured-year">[<?= date('Y') ?>]</span>
-          </div>
-          <a href="<?= htmlspecialchars($latestUrl) ?>" class="eh-q-card" aria-label="View <?= htmlspecialchars($latestTitle) ?>">
-            <img
-              class="eh-q-img"
-              src="<?= htmlspecialchars($latestImage) ?>"
-              alt="<?= htmlspecialchars($latestTitle) ?>"
-              onerror="this.onerror=null; this.src='/images/dental_hero.jpg'"
-            />
-            <span class="eh-q-arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div class="eh-q-progress-track">
-              <div class="eh-q-progress-fill" id="ehProgressFill"></div>
-            </div>
-          </a>
         </div>
 
       </div>
+
+      <!-- Subtle scroll cue -->
+      <a href="#about" class="hero-scroll-cue" aria-label="Scroll down to About section">
+        <span class="mouse-icon">
+          <span class="mouse-wheel"></span>
+        </span>
+        <span class="cue-text">Scroll</span>
+      </a>
     </section>
-
-    <!-- ── Editorial Black Meta Bar (111u) ── -->
-    <div class="eh-meta-bar-wrap">
-      <div class="eh-meta-bar">
-        <div class="eh-bar-est">KATHMANDU <span class="eh-bar-muted">NEPAL</span></div>
-        <a href="#about" class="eh-bar-scroll">
-          <span>SCROLL DOWN</span>
-          <span class="eh-scroll-disc" aria-hidden="true">
-            <svg viewBox="0 0 14 14" fill="none">
-              <path d="M7 2.5V11.5M7 11.5L3.2 7.7M7 11.5L10.8 7.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
-        <div class="eh-bar-details">LIVE IN DETAILS</div>
-      </div>
-    </div>
 
     <!-- ── Continuous Flowing Tech & Capabilities Marquee (Flowing directly on page, NO separate cards) ── -->
     <div class="hero-tech-marquee" aria-label="Key Technologies and Strengths">
@@ -355,6 +225,27 @@
             <span class="flow-title">Machine Learning</span>
           </div>
         </div>
+
+        <div class="marquee-flow-item">
+          <div class="flow-icon sap-theme"><i class="bx bx-buildings"></i></div>
+          <div class="flow-text">
+            <span class="flow-title">SAP Business One</span>
+          </div>
+        </div>
+
+        <div class="marquee-flow-item">
+          <div class="flow-icon webapp-theme"><i class="bx bx-globe"></i></div>
+          <div class="flow-text">
+            <span class="flow-title">Web Applications</span>
+          </div>
+        </div>
+
+        <div class="marquee-flow-item">
+          <div class="flow-icon integration-theme"><i class="bx bx-transfer-alt"></i></div>
+          <div class="flow-text">
+            <span class="flow-title">API Integrations</span>
+          </div>
+        </div>
     
 
         <!-- Sequence 2 (Duplicate for continuous seamless loop) -->
@@ -442,557 +333,716 @@
             <span class="flow-title">Machine Learning</span>
           </div>
         </div>
+
+        <div class="marquee-flow-item" aria-hidden="true">
+          <div class="flow-icon sap-theme"><i class="bx bx-buildings"></i></div>
+          <div class="flow-text">
+            <span class="flow-title">SAP Business One</span>
+          </div>
+        </div>
+
+        <div class="marquee-flow-item" aria-hidden="true">
+          <div class="flow-icon webapp-theme"><i class="bx bx-globe"></i></div>
+          <div class="flow-text">
+            <span class="flow-title">Web Applications</span>
+          </div>
+        </div>
+
+        <div class="marquee-flow-item" aria-hidden="true">
+          <div class="flow-icon integration-theme"><i class="bx bx-transfer-alt"></i></div>
+          <div class="flow-text">
+            <span class="flow-title">API Integrations</span>
+          </div>
+        </div>
       </div>
     </div>
 
 
-    <!-- ── Editorial Manifesto Statement & Bordered Profile Panel (Orvante Style) ── -->
-    <section class="eh-statement-section" id="about" aria-label="Engineering Manifesto">
-      <p class="eh-statement-text" id="ehStatementText">
-        <span class="eh-stmt-line">I believe the strongest software is</span>
-        <span class="eh-stmt-line">built through clarity, not just</span>
-        <span class="eh-stmt-line">complexity. Every system is engineered</span>
-        <span class="eh-stmt-line">to perform reliably, scale cleanly, and</span>
-        <span class="eh-stmt-line">solve real-world business problems.</span>
-      </p>
+    <!-- ── About Me Section ── -->
+    <section class="about-editorial-section" id="about">
+      <div class="container">
 
-      <p class="eh-statement-sub">
-        <span class="eh-sub-line">Full-stack engineering, from</span>
-        <span class="eh-sub-line">architecture to deployment. <span class="eh-sub-muted">Built for real-world impact.</span></span>
-      </p>
-    </section>
-
-    <!-- ── Bordered Editorial Trust & Profile Panel ── -->
-    <section class="eh-trust-section" aria-label="About Ganga Sagar Joshi">
-      <div class="eh-trust-panel" id="ehTrustPanel">
-        <div class="eh-trust-left">
-          <div class="eh-trust-heading-wrap">
-            <h2 class="eh-trust-heading">
-              <span>Building</span>
-              <span>Scalable</span>
-              <span>Digital</span>
-              <span>Systems</span>
-            </h2>
-
-            <div class="eh-glass-tile eh-glass-asterisk" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none">
-                <path d="M20 5V35M7 12.5L33 27.5M33 12.5L7 27.5" stroke="#F4F4F4" stroke-width="2.6" stroke-linecap="round"/>
-              </svg>
-            </div>
-
-            <div class="eh-glass-tile eh-glass-dots" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none">
-                <circle cx="13" cy="13" r="4" fill="#F4F4F4"/>
-                <circle cx="27" cy="13" r="4" fill="#F4F4F4"/>
-                <circle cx="13" cy="27" r="4" fill="#F4F4F4"/>
-                <circle cx="27" cy="27" r="4" fill="#F4F4F4"/>
-              </svg>
-            </div>
-          </div>
-
-          <p class="eh-trust-copy">
-            I'm Ganga Sagar Joshi, a Kathmandu-based Full Stack Developer, BCA student at Kantipur City College, and Co-Founder of Strataflow Technologies.
+        <!-- Section Heading -->
+        <div class="section-heading-block text-center">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-main-title">
+            Get To Know <span class="gradient-text">Me</span>
+          </h2>
+          <p class="section-subtitle">
+            A glimpse into my background, passion for software development, and journey in building technology.
           </p>
         </div>
 
-        <div class="eh-trust-cards">
-          <!-- Card 1: Light Grey Tech & Projects Card -->
-          <article class="eh-trust-card eh-card-light">
-            <div class="eh-badge-grid" id="ehBadgeGrid" aria-label="Core Technologies">
-              <div class="eh-badge-orb" title="Python"><i class="bx bxl-python"></i></div>
-              <div class="eh-badge-orb" title="Django"><i class="bx bxl-django"></i></div>
-              <div class="eh-badge-orb" title="PostgreSQL"><i class="bx bxl-postgresql"></i></div>
-              <div class="eh-badge-orb" title="Docker"><i class="bx bxl-docker"></i></div>
-              <div class="eh-badge-orb" title="REST APIs"><i class="bx bx-server"></i></div>
-              <div class="eh-badge-orb" title="Linux"><i class="bx bxl-tux"></i></div>
-              <div class="eh-badge-orb" title="AWS Cloud"><i class="bx bxl-aws"></i></div>
-              <div class="eh-badge-orb" title="Git & GitHub"><i class="bx bxl-github"></i></div>
-            </div>
-            <div class="eh-card-metric">
-              <div class="eh-metric-num" data-eh-trust-count="<?= $projectCount ?>" data-eh-suffix="+"><?= $projectCount ?>+</div>
-              <div class="eh-metric-label">Projects Completed</div>
-            </div>
-          </article>
+        <!-- Editorial Split Layout -->
+        <div class="about-editorial-grid">
 
-          <!-- Card 2: Dark Charcoal Co-Founder / Laurel Card -->
-          <article class="eh-trust-card eh-card-dark">
-            <div class="eh-card-metric-top">
-              <div class="eh-metric-num" data-eh-trust-count="2" data-eh-suffix="+">2+</div>
-              <div class="eh-metric-label">Years Engineering</div>
+          <div class="about-visual-column">
+            <div class="about-transparent-photo-wrap">
+              <img src="/images/ganga-sagar-joshi.png" alt="Ganga Sagar Joshi — Full Stack Developer & Tech Entrepreneur" class="about-transparent-portrait"
+                width="340" height="403" loading="lazy" />
             </div>
 
-            <div class="eh-laurel-wrap">
-              <svg class="eh-laurel-svg" viewBox="0 0 220 128" fill="none" role="img" aria-label="Co-Founder Strataflow 2026 Badge">
-                <g stroke="rgba(244,244,244,0.72)" stroke-width="1.4" fill="rgba(244,244,244,0.12)">
-                  <path d="M62 108C34 94 24 66 36 32" fill="none" stroke-linecap="round"/>
-                  <ellipse cx="44" cy="96" rx="9" ry="4" transform="rotate(-38 44 96)"/>
-                  <ellipse cx="32" cy="80" rx="9" ry="4" transform="rotate(-18 32 80)"/>
-                  <ellipse cx="27" cy="61" rx="9" ry="4" transform="rotate(4 27 61)"/>
-                  <ellipse cx="31" cy="43" rx="9" ry="4" transform="rotate(26 31 43)"/>
-                  <ellipse cx="43" cy="27" rx="8.5" ry="3.8" transform="rotate(48 43 27)"/>
-                </g>
-                <g stroke="rgba(244,244,244,0.72)" stroke-width="1.4" fill="rgba(244,244,244,0.12)">
-                  <path d="M158 108C186 94 196 66 184 32" fill="none" stroke-linecap="round"/>
-                  <ellipse cx="176" cy="96" rx="9" ry="4" transform="rotate(38 176 96)"/>
-                  <ellipse cx="188" cy="80" rx="9" ry="4" transform="rotate(18 188 80)"/>
-                  <ellipse cx="193" cy="61" rx="9" ry="4" transform="rotate(-4 193 61)"/>
-                  <ellipse cx="189" cy="43" rx="9" ry="4" transform="rotate(-26 189 43)"/>
-                  <ellipse cx="177" cy="27" rx="8.5" ry="3.8" transform="rotate(-48 177 27)"/>
-                </g>
-                <text x="110" y="50" text-anchor="middle" fill="#F4F4F4" font-family="Archivo, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6">CO-FOUNDER</text>
-                <text x="110" y="67" text-anchor="middle" fill="#F4F4F4" font-family="Archivo, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6">STRATAFLOW</text>
-                <text x="110" y="88" text-anchor="middle" fill="rgba(244,244,244,0.62)" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">2026</text>
-              </svg>
+          </div>
+
+          <!-- Right Column: Description & Story -->
+          <div class="about-content-column">
+            <div class="about-role-badge">
+              <i class="bx bx-code-alt" aria-hidden="true"></i>
+              <span>Full Stack Developer &amp; Tech Entrepreneur &bull; Kathmandu, Nepal</span>
             </div>
 
-            <p class="eh-awards-note">
-              Delivering Django backends, SaaS platforms, and clean production systems.
+            <p class="editorial-p">
+              I'm a Kathmandu-based Full Stack Developer, BCA student at Kantipur City College, and Co-Founder of Strataflow Technologies. I build reliable web applications and practical digital products with Python, Django, REST APIs, and relational databases, focusing on real-world business needs.
             </p>
-          </article>
 
-          <!-- Card 3: Portrait Card (cropped by right edge) -->
-          <article class="eh-trust-card eh-card-portrait">
-            <img src="/images/ganga-sagar-joshi.png" alt="Ganga Sagar Joshi Portrait" loading="lazy" />
-          </article>
+            <!-- Quick Info & Action Bar -->
+            <div class="about-actions-bar">
+              <div class="about-highlights-strip">
+                <div class="about-hl-pill">
+                  <strong>2+</strong>
+                  <span>Years Coding</span>
+                </div>
+                <div class="about-hl-pill">
+                  <strong>BCA</strong>
+                  <span>Kantipur City College</span>
+                </div>
+                <div class="about-hl-pill">
+                  <strong>Co-Founder</strong>
+                  <span>Strataflow Technologies</span>
+                </div>
+              </div>
+
+              <div class="about-btns-row">
+                <a href="#contact" class="btn btn-primary">
+                  <span>Let's Talk</span>
+                  <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                </a>
+                <a href="pdf/AWS1.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <i class="bx bx-file" aria-hidden="true"></i>
+                  <span>Download CV</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
         </div>
+
+        <!-- Academic Career Milestones: Horizontal Timeline Layout -->
+        <div class="about-education-stages">
+          <div class="edu-stages-header">
+            <div class="edu-stages-heading-wrap">
+              <span class="edu-stages-icon"><i class="bx bxs-graduation" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="edu-stages-title">Academic Milestones</h3>
+                <span class="edu-stages-sub"> Educational Stages</span>
+              </div>
+            </div>
+            <span class="edu-stages-tag">Education Timeline</span>
+          </div>
+
+          <!-- Timeline Track & Cards -->
+          <div class="edu-timeline-wrap">
+            <div class="edu-timeline-grid">
+
+              <!-- Step 01: BCA (Active) -->
+              <div class="edu-timeline-col stage-active">
+                <div class="timeline-node-wrap">
+                  <div class="timeline-circle" aria-label="Step 01">01</div>
+                </div>
+                <div class="edu-stage-card">
+                  <div class="stage-card-top">
+                    <span class="stage-badge badge-current"><i class="bx bx-radio-circle-marked"></i> Active</span>
+                    <span class="stage-time">2024 &ndash; Present</span>
+                  </div>
+                  <h4 class="stage-title">BCA (Bachelor of Computer Applications)</h4>
+                  <span class="stage-school">Kantipur City College &bull; Purbanchal University</span>
+                  <p class="stage-desc">
+                    Currently i am studying at Kantipur City College, pursuing a Bachelor of Computer Applications (BCA). 
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 02: +2 Management -->
+              <div class="edu-timeline-col">
+                <div class="timeline-node-wrap">
+                  <div class="timeline-circle" aria-label="Step 02">02</div>
+                </div>
+                <div class="edu-stage-card">
+                  <div class="stage-card-top">
+                    <span class="stage-badge"><i class="bx bx-check-circle"></i> Completed</span>
+                    <span class="stage-time">Higher Secondary</span>
+                  </div>
+                  <h4 class="stage-title">+2 Management</h4>
+                  <span class="stage-school">Ambition College</span>
+                  <p class="stage-desc">
+                    Gained solid foundational grounding in business administration, accounting principles, and quantitative analysis.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 03: SEE -->
+              <div class="edu-timeline-col">
+                <div class="timeline-node-wrap">
+                  <div class="timeline-circle" aria-label="Step 03">03</div>
+                </div>
+                <div class="edu-stage-card">
+                  <div class="stage-card-top">
+                    <span class="stage-badge"><i class="bx bx-check-circle"></i> Completed</span>
+                    <span class="stage-time">Secondary School</span>
+                  </div>
+                  <h4 class="stage-title">Secondary Education Examination (SEE)</h4>
+                  <span class="stage-school">National Examination Board (NEB), Nepal</span>
+                  <p class="stage-desc">
+                    Completed secondary schooling with distinction in mathematics, science, and computer studies fundamentals.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ── 01. ACADEMIC MILESTONES (Bordered Editorial 3-Column Index) ── -->
-    <section class="ed-section ed-section-dark" id="education" aria-label="Academic Milestones">
-      <div class="ed-wrap">
-        <div class="ed-sec-head">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker"><span class="ed-dot"></span> (01 / EDUCATION)</span>
-            <h2 class="ed-sec-title">ACADEMIC <span class="ed-muted">MILESTONES</span></h2>
-          </div>
-          <span class="ed-index-stamp">[NEPAL · 03 STAGES]</span>
+    <!-- ── Professional Experience Section (Serpentine Snake Timeline UI) ── -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+
+        <div class="serpentine-header">
+          <h2 class="serpentine-title">Experiences</h2>
         </div>
 
-        <div class="ed-edu-grid">
-          <!-- Stage 01: Active (High-contrast light paper card) -->
-          <article class="ed-edu-cell ed-edu-active">
-            <div class="ed-edu-top">
-              <span class="ed-cell-num">01</span>
-              <span class="ed-status-pill ed-pill-dark">● Active · 2024–Present</span>
-            </div>
-            <div class="ed-edu-body">
-              <h3 class="ed-edu-degree">BCA (Bachelor of Computer Applications)</h3>
-              <div class="ed-edu-school">Kantipur City College · Purbanchal University</div>
-              <p class="ed-edu-desc">
-                Pursuing a Bachelor of Computer Applications focused on software engineering, backend architecture, relational databases, and applied computing.
-              </p>
-            </div>
-          </article>
+        <!-- Serpentine S-Curve Timeline Structure (First 2 Highlights on Home) -->
+        <div class="serpentine-timeline">
+          <?php 
+            $home_experiences = array_slice($experiences ?? [], 0, 2);
+            if (!empty($home_experiences)): 
+              foreach ($home_experiences as $index => $exp):
+                $isEven = ($index % 2 !== 0);
+                $stepNum = $index + 1;
+          ?>
+            <div class="serpentine-block <?= $isEven ? 'block-right' : 'block-left' ?>">
+              
+              <!-- Numbered Circle Node (1 on Left, 2 on Right) -->
+              <div class="serpentine-node"><?= $stepNum ?></div>
 
-          <!-- Stage 02 -->
-          <article class="ed-edu-cell">
-            <div class="ed-edu-top">
-              <span class="ed-cell-num">02</span>
-              <span class="ed-status-pill">Completed · Higher Secondary</span>
-            </div>
-            <div class="ed-edu-body">
-              <h3 class="ed-edu-degree">+2 Management</h3>
-              <div class="ed-edu-school">Ambition College</div>
-              <p class="ed-edu-desc">
-                Gained solid foundational grounding in business administration, accounting principles, and quantitative analysis.
-              </p>
-            </div>
-          </article>
+              <!-- Main Content (Exact typography matching reference image) -->
+              <div class="serpentine-content">
+                <h3 class="serpentine-role"><?= htmlspecialchars($exp['role']) ?></h3>
+                <div class="serpentine-company"><?= htmlspecialchars($exp['company']) ?></div>
+                <div class="serpentine-meta"><?= htmlspecialchars($exp['period']) ?>, <?= htmlspecialchars($exp['location']) ?></div>
+                
+                <p class="serpentine-desc"><?= htmlspecialchars($exp['description']) ?></p>
 
-          <!-- Stage 03 -->
-          <article class="ed-edu-cell">
-            <div class="ed-edu-top">
-              <span class="ed-cell-num">03</span>
-              <span class="ed-status-pill">Completed · Secondary School</span>
+              </div>
+
+              <!-- Connecting Line between Item 1 and Item 2 -->
+              <?php if (!$isEven && isset($home_experiences[$index + 1])): ?>
+                <div class="serpentine-turn turn-left-to-right" aria-hidden="true">
+                  <div class="turn-corner-left"></div>
+                  <div class="turn-bar"></div>
+                  <div class="turn-corner-right"></div>
+                </div>
+              <?php endif; ?>
+
             </div>
-            <div class="ed-edu-body">
-              <h3 class="ed-edu-degree">Secondary Education Examination (SEE)</h3>
-              <div class="ed-edu-school">National Examination Board (NEB), Nepal</div>
-              <p class="ed-edu-desc">
-                Completed secondary schooling with distinction in mathematics, science, and computer studies fundamentals.
-              </p>
-            </div>
-          </article>
+          <?php 
+              endforeach;
+            endif; 
+          ?>
         </div>
-      </div>
-    </section>
 
-    <!-- ── 02. EXPERIENCE (Swiss Editorial Career Ledger) ── -->
-    <section class="ed-section ed-section-dark" id="experience" aria-label="Professional Experience">
-      <div class="ed-wrap">
-        <div class="ed-sec-head">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker"><span class="ed-dot"></span> (02 / EXPERIENCE)</span>
-            <h2 class="ed-sec-title">CAREER <span class="ed-muted">LEDGER</span></h2>
-          </div>
-          <a href="/experience" class="ed-pill-btn ed-pill-white">
-            <span>View All Career &amp; Awards</span>
-            <span class="ed-arrow" aria-hidden="true">↗</span>
+        <!-- View All Career History & Awards CTA -->
+        <div class="exp-timeline-action">
+          <a href="/experience" class="btn-timeline-view-all">
+            <span>View All Career  &amp; Awards</span>
+            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
           </a>
         </div>
 
-        <div class="ed-ledger">
-          <?php
-            $home_experiences = array_slice($experiences ?? [], 0, 2);
-            if (!empty($home_experiences)):
-              foreach ($home_experiences as $index => $exp):
-                $num = str_pad((string)($index + 1), 2, '0', STR_PAD_LEFT);
-          ?>
-          <article class="ed-ledger-row">
-            <div class="ed-ledger-num"><?= $num ?></div>
-            <div class="ed-ledger-role-col">
-              <h3 class="ed-ledger-role"><?= htmlspecialchars($exp['role'] ?? '') ?></h3>
-              <div class="ed-ledger-meta-row">
-                <span class="ed-company-tag"><?= htmlspecialchars($exp['company'] ?? '') ?></span>
-                <span class="ed-ledger-period"><?= htmlspecialchars($exp['period'] ?? '') ?> · <?= htmlspecialchars($exp['location'] ?? '') ?></span>
-              </div>
-            </div>
-            <p class="ed-ledger-desc"><?= htmlspecialchars($exp['description'] ?? '') ?></p>
-          </article>
-          <?php
-              endforeach;
-            endif;
-          ?>
-        </div>
       </div>
     </section>
 
-    <!-- ── 03. TECHNICAL STACK (Segmented Pill Filter + Monochrome 2x2 Matrix) ── -->
-    <section class="ed-section ed-section-dark" id="skills" aria-label="Technical Stack">
-      <div class="ed-wrap">
-        <div class="ed-sec-head ed-sec-head-stack">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker"><span class="ed-dot"></span> (03 / TECHNICAL STACK)</span>
-            <h2 class="ed-sec-title">TECHNOLOGIES <span class="ed-muted">&amp; TOOLS</span></h2>
-          </div>
+    <!-- ── Skills Section (Categorized Technical Stack) ── -->
+    <section class="skills-section" id="skills">
+      <div class="container">
 
-          <!-- White Segmented Filter Pill (matching Orvante nav aesthetic) -->
-          <div class="ed-segmented-filter skills-filter-nav" role="tablist" aria-label="Skills Category Filter">
-            <button type="button" class="skill-tab-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="skill-tab-btn" data-filter="backend" role="tab" aria-selected="false">Backend</button>
-            <button type="button" class="skill-tab-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-            <button type="button" class="skill-tab-btn" data-filter="database" role="tab" aria-selected="false">Databases</button>
-            <button type="button" class="skill-tab-btn" data-filter="devops" role="tab" aria-selected="false">DevOps</button>
-          </div>
+        <div class="section-heading-block">
+          <span class="section-tag">Technical Stack</span>
+          <h2 class="section-main-title">
+            Technologies &amp; <span class="gradient-text">Tools</span>
+          </h2>
+          <p class="section-subtitle">
+            Programming languages, frameworks, databases, and tools I use to build modern software.
+          </p>
         </div>
 
-        <div class="ed-skills-matrix skills-categories-grid">
-          <!-- 01. Backend -->
-          <div class="ed-skill-panel skill-category-card" data-category="backend">
-            <div class="ed-skill-head">
-              <div>
-                <span class="ed-mini-index">[01]</span>
-                <h3 class="ed-skill-cat-title">Backend Development</h3>
-                <p class="ed-skill-cat-desc">Server-side logic, REST APIs &amp; scalable architectures</p>
-              </div>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-server"></i></span>
-            </div>
-            <div class="ed-skill-pills">
-              <span class="ed-skill-chip"><i class="bx bxl-python" aria-hidden="true"></i> Python</span>
-              <span class="ed-skill-chip"><i class="bx bxl-django" aria-hidden="true"></i> Django</span>
-              <span class="ed-skill-chip"><i class="bx bxl-php" aria-hidden="true"></i> PHP</span>
-              <span class="ed-skill-chip"><span class="ed-chip-mono">.NET</span> .NET</span>
-              <span class="ed-skill-chip"><i class="bx bx-code-curly" aria-hidden="true"></i> REST APIs</span>
-            </div>
-          </div>
-
-          <!-- 02. Frontend -->
-          <div class="ed-skill-panel skill-category-card" data-category="frontend">
-            <div class="ed-skill-head">
-              <div>
-                <span class="ed-mini-index">[02]</span>
-                <h3 class="ed-skill-cat-title">Frontend Development</h3>
-                <p class="ed-skill-cat-desc">Clean, responsive editorial web interfaces</p>
-              </div>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-layout"></i></span>
-            </div>
-            <div class="ed-skill-pills">
-              <span class="ed-skill-chip"><i class="bx bxl-react" aria-hidden="true"></i> React JS</span>
-              <span class="ed-skill-chip"><i class="bx bxl-javascript" aria-hidden="true"></i> JavaScript</span>
-              <span class="ed-skill-chip"><i class="bx bxl-html5" aria-hidden="true"></i> HTML5</span>
-              <span class="ed-skill-chip"><i class="bx bxl-css3" aria-hidden="true"></i> CSS3</span>
-            </div>
-          </div>
-
-          <!-- 03. Databases -->
-          <div class="ed-skill-panel skill-category-card" data-category="database">
-            <div class="ed-skill-head">
-              <div>
-                <span class="ed-mini-index">[03]</span>
-                <h3 class="ed-skill-cat-title">Database Systems</h3>
-                <p class="ed-skill-cat-desc">Relational modeling, indexing &amp; query optimization</p>
-              </div>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-data"></i></span>
-            </div>
-            <div class="ed-skill-pills">
-              <span class="ed-skill-chip"><i class="bx bxl-postgresql" aria-hidden="true"></i> PostgreSQL</span>
-              <span class="ed-skill-chip"><i class="bx bxs-data" aria-hidden="true"></i> MySQL</span>
-              <span class="ed-skill-chip"><i class="bx bx-cylinder" aria-hidden="true"></i> SQLite</span>
-            </div>
-          </div>
-
-          <!-- 04. DevOps & Cloud -->
-          <div class="ed-skill-panel skill-category-card" data-category="devops">
-            <div class="ed-skill-head">
-              <div>
-                <span class="ed-mini-index">[04]</span>
-                <h3 class="ed-skill-cat-title">DevOps &amp; Cloud</h3>
-                <p class="ed-skill-cat-desc">Containers, cloud deployment &amp; Linux administration</p>
-              </div>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-cloud"></i></span>
-            </div>
-            <div class="ed-skill-pills">
-              <span class="ed-skill-chip"><i class="bx bxl-docker" aria-hidden="true"></i> Docker</span>
-              <span class="ed-skill-chip"><i class="bx bxl-aws" aria-hidden="true"></i> AWS</span>
-              <span class="ed-skill-chip"><i class="bx bxl-tux" aria-hidden="true"></i> Linux</span>
-              <span class="ed-skill-chip"><i class="bx bxl-git" aria-hidden="true"></i> Git</span>
-              <span class="ed-skill-chip"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</span>
-            </div>
-          </div>
+        <!-- Category Filter Tabs -->
+        <div class="skills-filter-nav" role="tablist" aria-label="Skills Category Filter">
+          <button type="button" class="skill-tab-btn active" data-filter="all" role="tab" aria-selected="true">
+            <i class="bx bx-grid-alt" aria-hidden="true"></i>
+            <span>All Skills</span>
+          </button>
+          <button type="button" class="skill-tab-btn" data-filter="backend" role="tab" aria-selected="false">
+            <i class="bx bx-server" aria-hidden="true"></i>
+            <span>Backend</span>
+          </button>
+          <button type="button" class="skill-tab-btn" data-filter="frontend" role="tab" aria-selected="false">
+            <i class="bx bx-layout" aria-hidden="true"></i>
+            <span>Frontend</span>
+          </button>
+          <button type="button" class="skill-tab-btn" data-filter="database" role="tab" aria-selected="false">
+            <i class="bx bx-data" aria-hidden="true"></i>
+            <span>Databases</span>
+          </button>
+          <button type="button" class="skill-tab-btn" data-filter="devops" role="tab" aria-selected="false">
+            <i class="bx bx-cloud" aria-hidden="true"></i>
+            <span>DevOps &amp; Cloud</span>
+          </button>
         </div>
+
+        <!-- Categorized Skills Grid -->
+        <div class="skills-categories-grid">
+
+          <!-- 1. Backend Development -->
+          <div class="skill-category-card" data-category="backend">
+            <div class="skill-category-header">
+              <div class="skill-cat-title-wrap">
+                <span class="skill-cat-icon"><i class="bx bx-server" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="skill-cat-title">Backend Development</h3>
+                  <p class="skill-cat-desc">Server-side logic, ERP, REST APIs &amp; integrations</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tiles-row">
+              <div class="skill-tile-item" title="Python">
+                <div class="skill-logo-tile tile-python"><i class="bx bxl-python" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">Python</span>
+              </div>
+              <div class="skill-tile-item" title="Django">
+                <div class="skill-logo-tile tile-django"><i class="bx bxl-django" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">Django</span>
+              </div>
+              <div class="skill-tile-item" title="PHP">
+                <div class="skill-logo-tile tile-php"><i class="bx bxl-php" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">PHP</span>
+              </div>
+              <div class="skill-tile-item" title=".NET">
+                <div class="skill-logo-tile tile-dotnet"><span class="dotnet-logo-mark">.NET</span></div>
+                <span class="skill-tile-name">.NET</span>
+              </div>
+              <div class="skill-tile-item" title="RESTful APIs">
+                <div class="skill-logo-tile tile-api"><i class="bx bx-code-curly" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">REST APIs</span>
+              </div>
+              <div class="skill-tile-item" title="API Integrations">
+                <div class="skill-logo-tile tile-integration"><i class="bx bx-transfer-alt" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">API Integrations</span>
+              </div>
+              <div class="skill-tile-item" title="SAP Business One">
+                <div class="skill-logo-tile tile-sap"><span class="sap-logo-mark">SAP</span></div>
+                <span class="skill-tile-name">SAP Business One</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Frontend Development -->
+          <div class="skill-category-card" data-category="frontend">
+            <div class="skill-category-header">
+              <div class="skill-cat-title-wrap">
+                <span class="skill-cat-icon"><i class="bx bx-layout" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="skill-cat-title">Frontend Development</h3>
+                  <p class="skill-cat-desc">Clean, responsive web interfaces &amp; applications</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tiles-row">
+              <div class="skill-tile-item" title="React js">
+                <div class="skill-logo-tile tile-react"><i class="bx bxl-react" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">React js</span>
+              </div>
+              <div class="skill-tile-item" title="JavaScript">
+                <div class="skill-logo-tile tile-js"><i class="bx bxl-javascript" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">JavaScript</span>
+              </div>
+              <div class="skill-tile-item" title="HTML5">
+                <div class="skill-logo-tile tile-html"><i class="bx bxl-html5" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">HTML5</span>
+              </div>
+              <div class="skill-tile-item" title="CSS3">
+                <div class="skill-logo-tile tile-css"><i class="bx bxl-css3" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">CSS3</span>
+              </div>
+              <div class="skill-tile-item" title="Web Applications">
+                <div class="skill-logo-tile tile-webapp"><i class="bx bx-globe" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">Web Applications</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Database Systems -->
+          <div class="skill-category-card" data-category="database">
+            <div class="skill-category-header">
+              <div class="skill-cat-title-wrap">
+                <span class="skill-cat-icon"><i class="bx bx-data" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="skill-cat-title">Databases</h3>
+                  <p class="skill-cat-desc">Database design, queries &amp; data management</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tiles-row">
+              <div class="skill-tile-item" title="PostgreSQL">
+                <div class="skill-logo-tile tile-postgres"><i class="bx bx-data" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">PostgreSQL</span>
+              </div>
+              <div class="skill-tile-item" title="MySQL">
+                <div class="skill-logo-tile tile-mysql"><i class="bx bxs-data" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">MySQL</span>
+              </div>
+              <div class="skill-tile-item" title="SQLite">
+                <div class="skill-logo-tile tile-sqlite"><i class="bx bx-cylinder" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">SQLite</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. DevOps & Cloud -->
+          <div class="skill-category-card" data-category="devops">
+            <div class="skill-category-header">
+              <div class="skill-cat-title-wrap">
+                <span class="skill-cat-icon"><i class="bx bx-cloud" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="skill-cat-title">DevOps &amp; Cloud</h3>
+                  <p class="skill-cat-desc">Docker, cloud hosting &amp; Linux environments</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tiles-row">
+              <div class="skill-tile-item" title="Docker">
+                <div class="skill-logo-tile tile-docker"><i class="bx bxl-docker" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">Docker</span>
+              </div>
+              <div class="skill-tile-item" title="AWS">
+                <div class="skill-logo-tile tile-aws"><i class="bx bxl-aws" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">AWS</span>
+              </div>
+              <div class="skill-tile-item" title="Linux">
+                <div class="skill-logo-tile tile-linux"><i class="bx bxl-tux" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">Linux</span>
+              </div>
+              <div class="skill-tile-item" title="Git">
+                <div class="skill-logo-tile tile-git"><i class="bx bxl-git" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">Git</span>
+              </div>
+              <div class="skill-tile-item" title="GitHub">
+                <div class="skill-logo-tile tile-github"><i class="bx bxl-github" aria-hidden="true"></i></div>
+                <span class="skill-tile-name">GitHub</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
-    <!-- ── 04. SERVICES (Hairline 3x2 Architectural Capabilities Grid) ── -->
-    <section class="ed-section ed-section-dark" id="services" aria-label="Services and Solutions">
-      <div class="ed-wrap">
-        <div class="ed-sec-head">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker"><span class="ed-dot"></span> (04 / CAPABILITIES)</span>
-            <h2 class="ed-sec-title">SERVICES <span class="ed-muted">&amp; SOLUTIONS</span></h2>
-          </div>
-          <p class="ed-sec-note">
+
+    <!-- ── Services Section ── -->
+    <section class="services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading-block">
+          <span class="section-tag">What I Offer</span>
+          <h2 class="section-main-title">
+            Services &amp; <span class="gradient-text">Solutions</span>
+          </h2>
+          <p class="section-subtitle">
             Building reliable backend systems, practical web applications, and database solutions that help businesses run smoothly.
           </p>
         </div>
 
-        <div class="ed-services-matrix">
-          <article class="ed-service-cell">
-            <div class="ed-service-top">
-              <span class="ed-cell-num">01</span>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-server"></i></span>
+        <div class="services-cards-grid">
+
+          <!-- Service 1: Backend & RESTful API Development -->
+          <article class="service-card service-blue">
+            <div class="service-icon-wrap">
+              <i class="bx bx-server" aria-hidden="true"></i>
             </div>
-            <h3 class="ed-service-title">Backend &amp; API Development</h3>
-            <p class="ed-service-desc">
-              Building fast and secure server-side applications and REST APIs using Python and Django with clean architecture and authentication.
-            </p>
-            <span class="ed-cell-arrow" aria-hidden="true">↗</span>
+            <div class="service-body">
+              <h3 class="service-title">Backend &amp; API Development</h3>
+              <p class="service-desc">
+                Building fast and secure server-side applications and REST APIs using Python and Django. Focused on reliable performance, clean code, and secure authentication.
+              </p>
+            </div>
           </article>
 
-          <article class="ed-service-cell">
-            <div class="ed-service-top">
-              <span class="ed-cell-num">02</span>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-data"></i></span>
+          <!-- Service 2: Database Design & Optimization -->
+          <article class="service-card service-indigo">
+            <div class="service-icon-wrap">
+              <i class="bx bx-data" aria-hidden="true"></i>
             </div>
-            <h3 class="ed-service-title">Database Design &amp; Optimization</h3>
-            <p class="ed-service-desc">
-              Designing well-structured schemas and writing fast, optimized queries in PostgreSQL and MySQL to keep business data reliable.
-            </p>
-            <span class="ed-cell-arrow" aria-hidden="true">↗</span>
+            <div class="service-body">
+              <h3 class="service-title">Database Design &amp; Optimization</h3>
+              <p class="service-desc">
+                Designing well-structured database schemas and writing fast, optimized queries in PostgreSQL and MySQL to keep data safe, organized, and reliable.
+              </p>
+            </div>
           </article>
 
-          <article class="ed-service-cell">
-            <div class="ed-service-top">
-              <span class="ed-cell-num">03</span>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-pulse"></i></span>
+          <!-- Service 3: Clinic & Practice Management Software -->
+          <article class="service-card service-cyan">
+            <div class="service-icon-wrap">
+              <i class="bx bx-pulse" aria-hidden="true"></i>
             </div>
-            <h3 class="ed-service-title">Clinic &amp; Business Software</h3>
-            <p class="ed-service-desc">
-              Creating specialized SaaS platforms for clinics and organizations with appointment scheduling, patient records, and billing tools.
-            </p>
-            <span class="ed-cell-arrow" aria-hidden="true">↗</span>
+            <div class="service-body">
+              <h3 class="service-title">Clinic &amp; Business Management Software</h3>
+              <p class="service-desc">
+                Creating specialized software for clinics and businesses (like dental practice platforms) with easy appointment scheduling, patient records, and billing tools.
+              </p>
+            </div>
           </article>
 
-          <article class="ed-service-cell">
-            <div class="ed-service-top">
-              <span class="ed-cell-num">04</span>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-laptop"></i></span>
+          <!-- Service 4: Full-Stack Web Development -->
+          <article class="service-card service-purple">
+            <div class="service-icon-wrap">
+              <i class="bx bx-laptop" aria-hidden="true"></i>
             </div>
-            <h3 class="ed-service-title">Full-Stack Web Development</h3>
-            <p class="ed-service-desc">
-              Developing complete web applications end-to-end — pairing responsive, refined frontends with resilient Django backend systems.
-            </p>
-            <span class="ed-cell-arrow" aria-hidden="true">↗</span>
+            <div class="service-body">
+              <h3 class="service-title">Full-Stack Web Development</h3>
+              <p class="service-desc">
+                Developing complete web applications from start to finish — combining user-friendly, responsive frontends with solid Django backend systems.
+              </p>
+            </div>
           </article>
 
-          <article class="ed-service-cell">
-            <div class="ed-service-top">
-              <span class="ed-cell-num">05</span>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-cloud"></i></span>
+          <!-- Service 5: Cloud Deployment & DevOps -->
+          <article class="service-card service-amber">
+            <div class="service-icon-wrap">
+              <i class="bx bx-cloud" aria-hidden="true"></i>
             </div>
-            <h3 class="ed-service-title">Cloud Deployment &amp; DevOps</h3>
-            <p class="ed-service-desc">
-              Setting up and maintaining production applications using Docker, AWS, and Linux servers with automated backups for high uptime.
-            </p>
-            <span class="ed-cell-arrow" aria-hidden="true">↗</span>
+            <div class="service-body">
+              <h3 class="service-title">Cloud Deployment &amp; DevOps</h3>
+              <p class="service-desc">
+                Setting up and maintaining web applications in the cloud using Docker, AWS, and Linux servers with automated backups to ensure high uptime.
+              </p>
+            </div>
           </article>
 
-          <article class="ed-service-cell">
-            <div class="ed-service-top">
-              <span class="ed-cell-num">06</span>
-              <span class="ed-icon-box" aria-hidden="true"><i class="bx bx-cog"></i></span>
+          <!-- Service 6: Custom Automation & Scripting -->
+          <article class="service-card service-emerald">
+            <div class="service-icon-wrap">
+              <i class="bx bx-cog" aria-hidden="true"></i>
             </div>
-            <h3 class="ed-service-title">Custom Automation &amp; Scripting</h3>
-            <p class="ed-service-desc">
-              Writing custom Python scripts and pipelines to automate repetitive workflows, data synchronization, and everyday operations.
-            </p>
-            <span class="ed-cell-arrow" aria-hidden="true">↗</span>
+            <div class="service-body">
+              <h3 class="service-title">Custom Automation &amp; Scripting</h3>
+              <p class="service-desc">
+                Writing custom Python scripts and scrapers to automate repetitive tasks, import/export data, and save time for everyday business operations.
+              </p>
+            </div>
           </article>
+
         </div>
+
       </div>
     </section>
 
-    <!-- ── 05. WHY WORK WITH ME (Full-Bleed #dadada Paper Contrast Band) ── -->
-    <section class="ed-section ed-section-paper" id="why-work" aria-label="Why Work With Me">
-      <div class="ed-wrap">
-        <div class="ed-sec-head">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (05 / PRINCIPLES)</span>
-            <h2 class="ed-sec-title ed-title-ink">WHY WORK <span class="ed-muted-ink">WITH ME</span></h2>
-          </div>
-          <p class="ed-sec-note ed-note-ink">
-            A practical approach to building dependable software, solving real problems, and delivering measurable results.
+
+
+    <!-- ── Why Work With Me Section (Clean Minimalist Cards matching Reference UI) ── -->
+    <section class="why-work-section" id="why-work">
+      <div class="container">
+
+        <!-- Section Heading Block -->
+        <div class="section-heading-block text-center">
+          <span class="section-tag">Value &amp; Approach</span>
+          <h2 class="section-main-title">
+            Why Work <span class="gradient-text">With Me</span>
+          </h2>
+          <p class="section-subtitle">
+            A practical approach to building dependable software, solving real problems, and delivering results.
           </p>
         </div>
 
-        <div class="ed-principles-grid">
-          <article class="ed-principle-card">
-            <span class="ed-principle-num">01</span>
-            <h3 class="ed-principle-title">Practical Development</h3>
-            <p class="ed-principle-desc">
+        <!-- 4 Minimalist Value Proposition Cards (No Icons, Clean Title + Description) -->
+        <div class="why-cards-grid">
+
+          <!-- Card 1: Practical Development -->
+          <article class="why-simple-card">
+            <h3 class="why-card-title">Practical Development</h3>
+            <p class="why-card-desc">
               I focus on writing clean, maintainable Python and Django code with solid database design, choosing simple and reliable solutions over unnecessary complexity.
             </p>
           </article>
 
-          <article class="ed-principle-card">
-            <span class="ed-principle-num">02</span>
-            <h3 class="ed-principle-title">Problem-Solving Mindset</h3>
-            <p class="ed-principle-desc">
+          <!-- Card 2: Problem-Solving Mindset -->
+          <article class="why-simple-card">
+            <h3 class="why-card-title">Problem-Solving Mindset</h3>
+            <p class="why-card-desc">
               I break down challenging business requirements into clear, step-by-step solutions, optimizing queries and logic for smooth everyday performance.
             </p>
           </article>
 
-          <article class="ed-principle-card ed-principle-dark">
-            <span class="ed-principle-num">03</span>
-            <h3 class="ed-principle-title">Product-Oriented Thinking</h3>
-            <p class="ed-principle-desc">
+          <!-- Card 3: Product-Oriented Thinking (Tinted accent card matching reference UI) -->
+          <article class="why-simple-card card-accent-tint">
+            <h3 class="why-card-title">Product-Oriented Thinking</h3>
+            <p class="why-card-desc">
               I connect business goals with technology, always keeping the end-user in mind to create software that is genuinely easy to use and adds real value.
             </p>
           </article>
 
-          <article class="ed-principle-card">
-            <span class="ed-principle-num">04</span>
-            <h3 class="ed-principle-title">Continuous Learning</h3>
-            <p class="ed-principle-desc">
+          <!-- Card 4: Continuous Learning -->
+          <article class="why-simple-card">
+            <h3 class="why-card-title">Continuous Learning</h3>
+            <p class="why-card-desc">
               I constantly sharpen my skills with modern tools, AI, cloud technologies, and best practices to build better and faster applications.
             </p>
           </article>
+
         </div>
+
       </div>
     </section>
 
-    <!-- ── 06. FEATURED & ACADEMIC PROJECTS (Editorial Case-Study Gallery) ── -->
-    <section class="ed-section ed-section-dark" id="projects" aria-label="Featured Projects">
-      <div class="ed-wrap">
-        <div class="ed-sec-head">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker"><span class="ed-dot"></span> (06 / SELECTED WORKS)</span>
-            <h2 class="ed-sec-title">FEATURED <span class="ed-muted">PROJECTS</span></h2>
-          </div>
-          <a href="/projects" class="ed-pill-btn ed-pill-white">
-            <span>View All Projects</span>
-            <span class="ed-arrow" aria-hidden="true">↗</span>
-          </a>
+
+
+    <!-- ── Featured Projects Section (All Projects Displayed on Home Page) ── -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+
+        <!-- Section Heading -->
+        <div class="section-heading-block text-center">
+          <span class="section-tag">Portfolio</span>
+          <h2 class="section-main-title">
+            Featured <span class="gradient-text">Projects</span>
+          </h2>
+          <p class="section-subtitle">
+            A showcase of web applications, SaaS platforms, and backend systems I have built and delivered.
+          </p>
         </div>
 
-        <!-- Editorial 2-Column Featured Works Grid -->
-        <div class="ed-projects-grid">
-          <?php
+        <!-- Projects Grid -->
+        <div class="home-projects-grid">
+          <?php 
           $displayProjects = array_slice($featured_projects ?? [], 0, 6);
-          foreach ($displayProjects as $idx => $p):
+          foreach ($displayProjects as $p): 
             $shortDesc = !empty($p['short_description']) ? $p['short_description'] : ($p['description'] ?? '');
             $slug = !empty($p['slug']) ? $p['slug'] : \App\Models\FeaturedProject::slugify($p['title'] ?? 'project');
             $detailUrl = "/works/" . urlencode($slug);
-            $pNum = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
           ?>
-          <article class="ed-project-card">
-            <a href="<?= $detailUrl ?>" class="ed-project-media" aria-label="<?= htmlspecialchars($p['title'] ?? '') ?>">
-              <img
-                src="/<?= ltrim(htmlspecialchars($p['image'] ?? 'images/projectcard1.jpg'), '/') ?>"
-                alt="<?= htmlspecialchars($p['title'] ?? '') ?>"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='/images/projectcard1.jpg'"
-              />
-              <span class="ed-project-index">[<?= $pNum ?>]</span>
-              <span class="ed-round-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+          <article class="home-project-card">
+            <a href="<?= $detailUrl ?>" class="home-project-image-link" aria-label="<?= htmlspecialchars($p['title'] ?? '') ?>">
+              <div class="home-project-image">
+                <img src="/<?= ltrim(htmlspecialchars($p['image'] ?? 'images/projectcard1.jpg'), '/') ?>" alt="<?= htmlspecialchars($p['title'] ?? '') ?>" loading="lazy" onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
+              </div>
             </a>
 
-            <div class="ed-project-body">
-              <h3 class="ed-project-title">
-                <a href="<?= $detailUrl ?>"><?= htmlspecialchars($p['title'] ?? '') ?></a>
+            <div class="home-project-body">
+              <h3 class="home-project-title">
+                <a href="<?= $detailUrl ?>" class="project-title-link">
+                  <?= htmlspecialchars($p['title'] ?? '') ?>
+                </a>
               </h3>
-              <p class="ed-project-desc"><?= htmlspecialchars($shortDesc) ?></p>
-              <div class="ed-project-foot">
-                <a href="<?= $detailUrl ?>" class="ed-text-link">Case Study ↗</a>
-                <?php if (!empty($p['live_url'])): ?>
-                <a href="<?= htmlspecialchars($p['live_url']) ?>" target="_blank" rel="noopener noreferrer" class="ed-text-link ed-text-link-muted">Live Site ↗</a>
-                <?php endif; ?>
+              
+              <p class="home-project-desc">
+                <?= htmlspecialchars($shortDesc) ?>
+              </p>
+
+              <!-- Card actions -->
+              <div class="home-project-footer">
+                <a href="<?= htmlspecialchars($p['live_url'] ?? '#') ?>" target="_blank" rel="noopener noreferrer" class="live-site-link">
+                  <span>Live Site</span>
+                  <i class="bx bx-link-external" aria-hidden="true"></i>
+                </a>
+                <a href="<?= $detailUrl ?>" class="explore-project-link">
+                  <span>Explore</span>
+                  <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
           </article>
           <?php endforeach; ?>
         </div>
 
-        <!-- Academic Projects Sub-block -->
-        <div class="ed-academic-block">
-          <div class="ed-sub-head">
-            <div>
-              <span class="ed-kicker"><span class="ed-dot"></span> (UNIVERSITY COURSEWORK)</span>
-              <h3 class="ed-sub-title">KEY ACADEMIC <span class="ed-muted">PROJECTS</span></h3>
-            </div>
-            <span class="ed-index-stamp">[KCC · BCA]</span>
+        <!-- View All Projects Button (Navigates to Full Projects Archive Page) -->
+        <div class="projects-view-all-cta text-center">
+          <a href="/projects" class="btn-projects-view-all">
+            <span>View All Projects</span>
+            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- ── Key Academic Projects (Card Showcase) ── -->
+        <div class="academic-projects-block">
+          <div class="academic-block-header">
+            <span class="section-tag">University Coursework</span>
+            <h3 class="academic-section-title">Key Academic <span class="gradient-text">Projects</span></h3>
+            <p class="section-subtitle academic-subtitle">
+              Practical software applications and projects developed during my BCA coursework at Kantipur City College.
+            </p>
           </div>
 
-          <div class="ed-academic-grid">
-            <?php foreach (($academic_projects ?? []) as $a):
+          <div class="home-projects-grid academic-projects-grid">
+            <?php foreach (($academic_projects ?? []) as $a): 
               $acadImage = !empty($a['image']) ? $a['image'] : 'images/projectcard1.jpg';
-              $acadShortDesc = $a['description'] ?? '';
-              $acadDetailedDesc = !empty($a['detailed_description']) ? $a['detailed_description'] : $acadShortDesc;
+              $acadShortDesc = $a['description'];
+              $acadDetailedDesc = !empty($a['detailed_description']) ? $a['detailed_description'] : $a['description'];
             ?>
-            <article class="ed-academic-card"
+            <article class="home-project-card academic-project-card"
                      tabindex="0"
                      role="button"
                      data-academic-modal-trigger
-                     data-title="<?= htmlspecialchars($a['title'] ?? '', ENT_QUOTES) ?>"
+                     data-title="<?= htmlspecialchars($a['title'], ENT_QUOTES) ?>"
                      data-image="/<?= ltrim(htmlspecialchars($acadImage), '/') ?>"
                      data-short-desc="<?= htmlspecialchars($acadShortDesc, ENT_QUOTES) ?>"
                      data-detailed-desc="<?= htmlspecialchars($acadDetailedDesc, ENT_QUOTES) ?>"
-                     data-skills="<?= htmlspecialchars($a['skills'] ?? '', ENT_QUOTES) ?>"
+                     data-skills="<?= htmlspecialchars($a['skills'], ENT_QUOTES) ?>"
                      aria-haspopup="dialog"
-                     aria-label="View project details for <?= htmlspecialchars($a['title'] ?? '') ?>">
-              <div class="ed-academic-media">
-                <img src="/<?= ltrim(htmlspecialchars($acadImage), '/') ?>"
-                     alt="<?= htmlspecialchars($a['title'] ?? '') ?>"
-                     loading="lazy"
+                     aria-label="View project details for <?= htmlspecialchars($a['title']) ?>">
+              
+              <div class="home-project-image">
+                <img src="/<?= ltrim(htmlspecialchars($acadImage), '/') ?>" 
+                     alt="<?= htmlspecialchars($a['title']) ?>" 
+                     loading="lazy" 
                      onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-                <span class="ed-academic-tag">BCA Coursework</span>
               </div>
-              <div class="ed-academic-body">
-                <h4 class="ed-academic-title"><?= htmlspecialchars($a['title'] ?? '') ?></h4>
-                <p class="ed-academic-desc"><?= htmlspecialchars($acadShortDesc) ?></p>
-                <span class="ed-text-link">Inspect Details ↗</span>
+
+              <div class="home-project-body">
+                <h3 class="home-project-title">
+                  <span class="project-title-link">
+                    <?= htmlspecialchars($a['title']) ?>
+                  </span>
+                </h3>
+                
+                <p class="home-project-desc">
+                  <?= htmlspecialchars($acadShortDesc) ?>
+                </p>
+
+                <div class="home-project-footer">
+                  <span class="academic-view-btn">
+                    <span>View Project Details</span>
+                    <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                  </span>
+                </div>
               </div>
             </article>
             <?php endforeach; ?>
           </div>
+
+          <!-- Bottom View All Projects & Archives CTA -->
+          <div class="projects-view-all-cta text-center" style="margin-top: 3.5rem;">
+            <a href="/projects" class="btn-projects-view-all">
+              <span>View All Projects &amp; Archives</span>
+              <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+            </a>
+          </div>
         </div>
 
-        <!-- Academic Project Details Modal (IDs preserved for app.js) -->
+        <!-- ── Academic Project Details Modal ── -->
         <div class="academic-modal" id="academicDetailModal" aria-hidden="true" role="dialog" aria-labelledby="academicModalTitle">
           <div class="academic-modal-backdrop" data-close-academic-modal></div>
           <div class="academic-modal-dialog">
@@ -1022,115 +1072,119 @@
       </div>
     </section>
 
-    <!-- ── 07. ARTICLES & INSIGHTS (Editorial Journal) ── -->
-    <section class="ed-section ed-section-dark" id="insights" aria-label="Articles and Insights">
-      <div class="ed-wrap">
-        <div class="ed-sec-head">
-          <div class="ed-sec-head-left">
-            <span class="ed-kicker"><span class="ed-dot"></span> (07 / JOURNAL)</span>
-            <h2 class="ed-sec-title">ARTICLES <span class="ed-muted">&amp; INSIGHTS</span></h2>
-          </div>
-          <a href="/insights" class="ed-pill-btn ed-pill-outline">
-            <span>Explore All Insights</span>
-            <span class="ed-arrow" aria-hidden="true">↗</span>
-          </a>
+
+    <!-- ── Insights & Blog Section (Dynamic from PHP) ── -->
+    <section class="insights-section" id="insights">
+      <div class="container">
+
+        <!-- Section Heading -->
+        <div class="section-heading-block text-center">
+          <span class="section-tag">Blog &amp; Knowledge</span>
+          <h2 class="section-main-title">
+            Articles &amp; <span class="gradient-text">Insights</span>
+          </h2>
+          <p class="section-subtitle">
+            Practical notes, tutorials, and case studies on backend development, databases, and software building.
+          </p>
         </div>
 
-        <div class="ed-insights-grid">
-          <?php foreach (($blog_insights ?? []) as $bIdx => $post):
-            $bNum = str_pad((string)($bIdx + 1), 2, '0', STR_PAD_LEFT);
-          ?>
-          <a href="/insights/<?= urlencode($post['slug'] ?? '') ?>" class="ed-insight-card" title="<?= htmlspecialchars($post['title'] ?? '') ?>">
-            <div class="ed-insight-media">
-              <img src="/<?= ltrim(htmlspecialchars($post['image'] ?? 'images/projectcard1.jpg'), '/') ?>"
-                   alt="<?= htmlspecialchars($post['title'] ?? '') ?>"
-                   loading="lazy"
+        <!-- Insights Grid (Image & Title Cards) -->
+        <div class="insights-cards-grid">
+          <?php foreach (($blog_insights ?? []) as $post): ?>
+          <a href="/insights/<?= urlencode($post['slug']) ?>" class="blog-post-card" title="<?= htmlspecialchars($post['title']) ?>">
+            <div class="blog-card-image-wrap">
+              <img src="/<?= ltrim(htmlspecialchars($post['image'] ?? 'images/projectcard1.jpg'), '/') ?>" 
+                   alt="<?= htmlspecialchars($post['title']) ?>" 
+                   loading="lazy" 
                    onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-              <span class="ed-round-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
             </div>
-            <div class="ed-insight-body">
-              <span class="ed-insight-meta">[<?= $bNum ?>] · <?= htmlspecialchars($post['category'] ?? 'Engineering') ?></span>
-              <h3 class="ed-insight-title"><?= htmlspecialchars($post['title'] ?? '') ?></h3>
+            <div class="blog-card-content">
+              <h3 class="blog-card-title"><?= htmlspecialchars($post['title']) ?></h3>
             </div>
           </a>
           <?php endforeach; ?>
         </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="/insights" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.6rem; border-radius: 9999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid var(--bdr); color: var(--t1); background: var(--bg-card); transition: all 0.2s;">
+            <span>Explore All Insights</span>
+            <i class="bx bx-right-arrow-alt"></i>
+          </a>
+        </div>
+
       </div>
     </section>
 
-    <!-- ── 08. CONTACT (Bordered Studio Inquiry Panel) ── -->
-    <section class="ed-section ed-section-dark ed-contact-section" id="contact" aria-label="Contact Ganga Sagar Joshi">
-      <div class="ed-wrap">
-        <div class="ed-contact-panel">
-          <!-- Left Paper Block -->
-          <div class="ed-contact-left">
-            <div>
-              <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (08 / INQUIRIES)</span>
-              <h2 class="ed-contact-heading">
-                <span>LET’S BUILD</span>
-                <span>SOMETHING</span>
-                <span class="ed-muted-ink">LASTING.</span>
-              </h2>
-              <p class="ed-contact-lead">
-                Open for full-time engineering roles, SaaS collaborations, and custom backend architecture inquiries.
-              </p>
-            </div>
+    <section class="contact" id="contact">
+      <div class="container">
 
-            <div class="ed-contact-details">
-              <div class="ed-contact-line">
-                <span class="ed-contact-label">Email</span>
-                <a href="mailto:info@gangasagar.com.np" class="ed-contact-val">info@gangasagar.com.np ↗</a>
-              </div>
-              <div class="ed-contact-line">
-                <span class="ed-contact-label">Location</span>
-                <span class="ed-contact-val">Kathmandu, Nepal</span>
-              </div>
-              <div class="ed-contact-socials">
-                <a href="https://github.com/gangasagar12" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="ed-social-circle">
-                  <i class="bx bxl-github" aria-hidden="true"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/ganga-sagar15" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ed-social-circle">
-                  <i class="bx bxl-linkedin" aria-hidden="true"></i>
-                </a>
-                <a href="mailto:info@gangasagar.com.np" aria-label="Email" class="ed-social-circle">
-                  <i class="bx bx-envelope" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </div>
+        <div class="section-heading-block text-center reveal">
+          <span class="section-tag">get in touch</span>
+          <h2 class="section-main-title">Contact <span>Me</span></h2>
+          <p class="section-subtitle">Open for full-time, freelance &amp; project inquiries</p>
+        </div>
 
-          <!-- Right Form Column (Exact IDs preserved for app.js) -->
-          <form class="ed-contact-form" id="contactForm" novalidate>
-            <div class="ed-form-grid">
-              <div class="ed-field">
+        <div class="contact-content">
+
+          <!-- Form -->
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
                 <label for="name">Your Name</label>
                 <input type="text" id="name" name="name" placeholder="Ganga Sagar" required autocomplete="name" />
               </div>
-              <div class="ed-field">
+              <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+                <input type="email" id="email" name="email" placeholder="you@example.com" required
+                  autocomplete="email" />
               </div>
             </div>
-            <div class="ed-field">
+            <div class="form-group">
               <label for="subject">Subject</label>
               <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required />
             </div>
-            <div class="ed-field">
+            <div class="form-group">
               <label for="message">Your Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about your project, timeline, and goals..." rows="5" required></textarea>
+              <textarea id="message" name="message" placeholder="Hi Ganga, I'd like to discuss…" rows="5"
+                required></textarea>
             </div>
-            <div class="ed-form-actions">
-              <button type="submit" class="ed-pill-btn ed-pill-white send-btn">
+            <div class="contact-btn-wrap">
+              <button type="submit" class="btn btn-primary send-btn">
+                <i class="bx bx-send" aria-hidden="true"></i>
                 <span>Send Message</span>
-                <span class="ed-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
             <div id="contactFormStatus" class="contact-status-msg" style="display:none;" role="status"></div>
           </form>
+
+          <!-- Contact Info -->
+          <div class="contact-info reveal reveal-delay">
+
+            <div class="info-item">
+              <div class="info-icon"><i class="bx bx-envelope" aria-hidden="true"></i></div>
+              <div class="info-text">
+                <h3>Email</h3>
+                <a href="mailto:info@gangasagar.com.np">info@gangasagar.com.np</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="bx bx-map" aria-hidden="true"></i></div>
+              <div class="info-text">
+                <h3>Location</h3>
+                <p>Kathmandu, Nepal</p>
+              </div>
+            </div>
+
+            <div class="contact-social">
+              <a href="https://github.com/gangasagar12" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i
+                  class="bx bxl-github" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/ganga-sagar15" aria-label="LinkedIn" target="_blank"
+                rel="noopener noreferrer"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
+
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
@@ -1194,170 +1248,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <!-- Your app JS -->
   <script src="/js/app.js"></script>
-
-  <!-- Editorial Hero Motion (Web Animations API + Parallax) -->
-  <script>
-    (function () {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const photoStage = document.getElementById('ehPhotoStage');
-      const photo = document.getElementById('ehPhoto');
-      const titleLines = Array.from(document.querySelectorAll('.eh-title .eh-line-inner'));
-      const reveals = Array.from(document.querySelectorAll('.eh-reveal'));
-      const progressFill = document.getElementById('ehProgressFill');
-      const counters = Array.from(document.querySelectorAll('[data-eh-count]'));
-
-      if (reduced || !photoStage) return;
-
-      // Masked title rise (1s, 110ms stagger)
-      titleLines.forEach((line, i) => {
-        line.animate(
-          [{ transform: 'translateY(108%)' }, { transform: 'translateY(0%)' }],
-          { duration: 1000, delay: 80 + i * 110, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
-        );
-      });
-
-      // Portrait rise + unblur + fade (1.3s)
-      photoStage.animate(
-        [
-          { opacity: 0, transform: 'translateY(40px)', filter: 'blur(14px)' },
-          { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }
-        ],
-        { duration: 1300, delay: 60, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
-      );
-
-      // Staggered UI elements (14px rise, 55ms stagger)
-      reveals.forEach((el, i) => {
-        el.animate(
-          [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0px)' }],
-          { duration: 720, delay: 140 + i * 55, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
-        );
-      });
-
-      // Progress bar draw
-      if (progressFill) {
-        progressFill.animate(
-          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-          { duration: 1200, delay: 500, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
-        );
-      }
-
-      // Count-up stats (1.4s)
-      counters.forEach((el) => {
-        const target = parseInt(el.dataset.ehCount, 10) || 0;
-        const suffix = el.dataset.ehSuffix || '';
-        const start = performance.now();
-        el.textContent = '0' + suffix;
-        function step(now) {
-          const t = Math.min(1, (now - start) / 1400);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (t < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-
-      // Subtle 0.12x scroll drift on hero portrait + manifesto word-by-word scroll fill
-      const statementEl = document.getElementById('ehStatementText');
-      const wordSpans = [];
-      if (statementEl) {
-        statementEl.querySelectorAll('.eh-stmt-line').forEach((line) => {
-          const words = line.textContent.trim().split(/\s+/);
-          line.textContent = '';
-          words.forEach((word, idx) => {
-            const span = document.createElement('span');
-            span.className = 'eh-stmt-word';
-            span.textContent = word + (idx < words.length - 1 ? ' ' : '');
-            line.appendChild(span);
-            wordSpans.push(span);
-          });
-        });
-      }
-
-      const GREY = 111;
-      const WHITE = 244;
-      const SOFT_EDGE = 3;
-
-      function paintStatement(progress) {
-        if (!wordSpans.length) return;
-        const clamped = Math.max(0, Math.min(1, progress));
-        const total = wordSpans.length;
-        const head = clamped * (total + SOFT_EDGE);
-        for (let i = 0; i < total; i++) {
-          const t = Math.max(0, Math.min(1, (head - i) / SOFT_EDGE));
-          const v = Math.round(GREY + (WHITE - GREY) * t);
-          wordSpans[i].style.color = 'rgb(' + v + ',' + v + ',' + v + ')';
-        }
-      }
-
-      let ticking = false;
-      function handleEditorialScroll() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          ticking = false;
-          if (window.innerWidth > 760 && photo) {
-            const sy = Math.min(window.scrollY || 0, 960);
-            photo.style.transform = 'translate3d(0, ' + (sy * 0.12).toFixed(2) + 'px, 0)';
-          }
-          if (statementEl) {
-            const rect = statementEl.getBoundingClientRect();
-            const vh = window.innerHeight;
-            const startY = vh * 0.85;
-            const endY = vh * 0.22;
-            const progress = (startY - rect.top) / (startY - endY + rect.height * 0.45);
-            paintStatement(progress);
-          }
-        });
-      }
-
-      window.addEventListener('scroll', handleEditorialScroll, { passive: true });
-      handleEditorialScroll();
-
-      // Trust Panel count-up & staggered orb pop-in on viewport enter
-      const trustPanel = document.getElementById('ehTrustPanel');
-      const trustCounters = Array.from(document.querySelectorAll('[data-eh-trust-count]'));
-      const badgeOrbs = Array.from(document.querySelectorAll('#ehBadgeGrid .eh-badge-orb'));
-
-      if (trustPanel) {
-        badgeOrbs.forEach((orb) => {
-          orb.style.opacity = '0';
-          orb.style.transform = 'scale(0.4)';
-        });
-
-        const trustObs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            trustObs.disconnect();
-
-            trustCounters.forEach((el) => {
-              const target = parseInt(el.dataset.ehTrustCount, 10) || 0;
-              const suffix = el.dataset.ehSuffix || '';
-              const start = performance.now();
-              el.textContent = '0' + suffix;
-              function step(now) {
-                const t = Math.min(1, (now - start) / 1400);
-                const eased = 1 - Math.pow(1 - t, 3);
-                el.textContent = Math.round(target * eased) + suffix;
-                if (t < 1) requestAnimationFrame(step);
-              }
-              requestAnimationFrame(step);
-            });
-
-            badgeOrbs.forEach((orb, i) => {
-              orb.style.opacity = '1';
-              orb.style.transform = 'scale(1)';
-              orb.animate(
-                [{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)' }],
-                { duration: 540, delay: i * 60, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'backwards' }
-              );
-            });
-          });
-        }, { threshold: 0.2 });
-
-        trustObs.observe(trustPanel);
-      }
-    })();
-  </script>
 
 </body>
 

@@ -23,119 +23,112 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/projects.css" />
 </head>
-<body class="editorial-page projects-page-body">
+<body class="projects-page-body">
 
   <!-- ── Shared Navigation Bar & Mobile Drawer ── -->
   <?php \App\Core\View::partial('navbar', ['active_page' => 'projects']); ?>
 
-  <?php
-    $countFeatured = count($featured_projects ?? []);
-    $countAcademic = count($academic_projects ?? []);
-    $countOther = count($other_projects ?? []);
-    $countTotal = $countFeatured + $countAcademic + $countOther;
-  ?>
+  <!-- ── Main Projects Archive Content ── -->
+  <main class="projects-page-wrap">
+    <div class="container">
 
-  <!-- ── Light Paper Archive Hero ── -->
-  <section class="ed-page-hero" aria-label="Projects Archive Header">
-    <div class="ed-wrap">
-      <nav class="ed-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Portfolio</a>
-        <span>/</span>
-        <span>Projects Archive</span>
-      </nav>
+      <!-- Hero Header Block -->
+      <section class="projects-hero-header">
+        <span class="section-tag">portfolio &amp; showcase</span>
+        <h1 class="projects-hero-title">
+          All Projects &amp; <span class="gradient-text">Work Showcase</span>
+        </h1>
+        <p class="projects-hero-subtitle">
+          A collection of web applications, SaaS platforms, backend systems, and coursework projects I have built.
+        </p>
+      </section>
 
-      <div class="ed-page-hero-row">
-        <div>
-          <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (PORTFOLIO ARCHIVE &middot; <?= $countTotal ?> WORKS)</span>
-          <h1 class="ed-page-title">
-            <span>ALL PROJECTS &amp;</span>
-            <span class="ed-muted-ink">WORK SHOWCASE</span>
-          </h1>
-          <p class="ed-page-subtitle">
-            A curated archive of production web applications, SaaS platforms, backend systems, and university coursework.
-          </p>
-        </div>
+      <?php 
+        $countFeatured = count($featured_projects ?? []);
+        $countAcademic = count($academic_projects ?? []);
+        $countOther = count($other_projects ?? []);
+        $countTotal = $countFeatured + $countAcademic + $countOther;
+      ?>
 
-        <!-- White Segmented Filter Pill -->
-        <div class="ed-segmented-filter ed-projects-filter" role="tablist" aria-label="Project category filters">
+      <!-- Category Filter Tabs Bar -->
+      <div class="projects-filter-wrap">
+        <div class="projects-filter-bar" role="tablist" aria-label="Project category filters">
           <button class="project-tab-btn active" data-filter="all" role="tab" aria-selected="true">
-            <span>All</span>
+            <span>All Projects</span>
             <span class="tab-badge"><?= $countTotal ?></span>
           </button>
           <button class="project-tab-btn" data-filter="featured" role="tab" aria-selected="false">
-            <span>Featured</span>
+            <span>Featured Projects</span>
             <span class="tab-badge"><?= $countFeatured ?></span>
           </button>
           <button class="project-tab-btn" data-filter="academic" role="tab" aria-selected="false">
-            <span>Academic</span>
+            <span>Key Academic Projects</span>
             <span class="tab-badge"><?= $countAcademic ?></span>
           </button>
           <button class="project-tab-btn" data-filter="other" role="tab" aria-selected="false">
-            <span>Other</span>
+            <span>Some Other Projects</span>
             <span class="tab-badge"><?= $countOther ?></span>
           </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ── Main Projects Archive Content (#000000) ── -->
-  <main class="ed-section ed-section-dark">
-    <div class="ed-wrap">
-
-      <div class="ed-archive-grid" id="projectsGrid">
+      <!-- Projects Archive Grid -->
+      <div class="projects-archive-grid" id="projectsGrid">
 
         <!-- ── 1. Featured Projects ── -->
-        <?php foreach ($featured_projects ?? [] as $fp):
+        <?php foreach ($featured_projects ?? [] as $fp): 
           $slug = !empty($fp['slug']) ? $fp['slug'] : \App\Models\FeaturedProject::slugify($fp['title']);
           $detailUrl = "/works/" . urlencode($slug);
           $fpImage = !empty($fp['image']) ? $fp['image'] : 'images/projectcard1.jpg';
           $fpDesc = !empty($fp['short_description']) ? $fp['short_description'] : $fp['description'];
         ?>
-        <article class="ed-archive-card project-archive-card" data-category="featured">
-          <a href="<?= $detailUrl ?>" class="ed-archive-media" aria-label="<?= htmlspecialchars($fp['title']) ?>">
-            <img src="/<?= ltrim(htmlspecialchars($fpImage), '/') ?>"
-                 alt="<?= htmlspecialchars($fp['title']) ?>"
-                 loading="lazy"
-                 onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-            <span class="ed-archive-pill">Featured Project</span>
-            <span class="ed-round-arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
+        <article class="project-archive-card" data-category="featured">
+          <div class="project-archive-image-wrap">
+            <a href="<?= $detailUrl ?>" aria-label="<?= htmlspecialchars($fp['title']) ?>">
+              <img src="/<?= ltrim(htmlspecialchars($fpImage), '/') ?>" 
+                   alt="<?= htmlspecialchars($fp['title']) ?>" 
+                   loading="lazy" 
+                   onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
+            </a>
+          </div>
 
-          <div class="ed-archive-body">
-            <h3 class="ed-archive-title">
-              <a href="<?= $detailUrl ?>"><?= htmlspecialchars($fp['title']) ?></a>
+          <div class="project-archive-body">
+            <h3 class="project-archive-title">
+              <a href="<?= $detailUrl ?>" style="color:inherit; text-decoration:none;">
+                <?= htmlspecialchars($fp['title']) ?>
+              </a>
             </h3>
 
-            <p class="ed-archive-desc"><?= htmlspecialchars($fpDesc) ?></p>
+            <p class="project-archive-desc">
+              <?= htmlspecialchars($fpDesc) ?>
+            </p>
 
-            <div class="ed-archive-skills">
-              <?php foreach (array_slice($fp['skills_array'] ?? [], 0, 4) as $s): ?>
-                <span class="ed-skill-chip ed-chip-sm"><?= htmlspecialchars($s) ?></span>
-              <?php endforeach; ?>
-            </div>
-
-            <div class="ed-project-foot">
-              <a href="<?= $detailUrl ?>" class="ed-text-link">Case Study ↗</a>
+            <div class="project-archive-footer">
               <?php if (!empty($fp['live_url'])): ?>
-              <a href="<?= htmlspecialchars($fp['live_url']) ?>" target="_blank" rel="noopener noreferrer" class="ed-text-link ed-text-link-muted" title="Visit Live Platform">Live Site ↗</a>
+              <a href="<?= htmlspecialchars($fp['live_url']) ?>" target="_blank" rel="noopener noreferrer" class="live-site-link" title="Visit Live Platform">
+                <span>Live Site</span>
+                <i class="bx bx-link-external" aria-hidden="true"></i>
+              </a>
+              <?php else: ?>
+              <span></span>
               <?php endif; ?>
+
+              <a href="<?= $detailUrl ?>" class="explore-project-link">
+                <span>Explore</span>
+                <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
         </article>
         <?php endforeach; ?>
 
         <!-- ── 2. Key Academic Projects ── -->
-        <?php foreach ($academic_projects ?? [] as $ap):
+        <?php foreach ($academic_projects ?? [] as $ap): 
           $apImage = !empty($ap['image']) ? $ap['image'] : 'images/projectcard2.jpg';
           $apShortDesc = $ap['description'];
           $apDetailedDesc = !empty($ap['detailed_description']) ? $ap['detailed_description'] : $ap['description'];
         ?>
-        <article class="ed-archive-card project-archive-card academic-project-card"
+        <article class="project-archive-card academic-project-card" 
                  data-category="academic"
                  tabindex="0"
                  role="button"
@@ -147,81 +140,82 @@
                  data-skills="<?= htmlspecialchars($ap['skills'], ENT_QUOTES) ?>"
                  aria-haspopup="dialog"
                  aria-label="View details for <?= htmlspecialchars($ap['title']) ?>">
-
-          <div class="ed-archive-media">
-            <img src="/<?= ltrim(htmlspecialchars($apImage), '/') ?>"
-                 alt="<?= htmlspecialchars($ap['title']) ?>"
-                 loading="lazy"
+          
+          <div class="project-archive-image-wrap">
+            <img src="/<?= ltrim(htmlspecialchars($apImage), '/') ?>" 
+                 alt="<?= htmlspecialchars($ap['title']) ?>" 
+                 loading="lazy" 
                  onerror="this.onerror=null; this.src='/images/projectcard2.jpg'" />
-            <span class="ed-archive-pill">BCA Academic</span>
-            <span class="ed-round-arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
           </div>
 
-          <div class="ed-archive-body">
-            <h3 class="ed-archive-title"><?= htmlspecialchars($ap['title']) ?></h3>
-            <p class="ed-archive-desc"><?= htmlspecialchars($apShortDesc) ?></p>
+          <div class="project-archive-body">
+            <h3 class="project-archive-title">
+              <?= htmlspecialchars($ap['title']) ?>
+            </h3>
 
-            <div class="ed-archive-skills">
-              <?php foreach (array_slice($ap['skills_array'] ?? [], 0, 4) as $ask): ?>
-                <span class="ed-skill-chip ed-chip-sm"><?= htmlspecialchars($ask) ?></span>
-              <?php endforeach; ?>
-            </div>
+            <p class="project-archive-desc">
+              <?= htmlspecialchars($apShortDesc) ?>
+            </p>
 
-            <div class="ed-project-foot">
-              <span class="ed-text-link">View Project Details ↗</span>
-              <span class="ed-text-link ed-text-link-muted">Coursework</span>
+            <div class="project-archive-footer" style="justify-content: flex-end;">
+              <span class="explore-project-link">
+                <span>Explore</span>
+                <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+              </span>
             </div>
           </div>
         </article>
         <?php endforeach; ?>
 
         <!-- ── 3. Some Other Projects ── -->
-        <?php foreach ($other_projects ?? [] as $op):
+        <?php foreach ($other_projects ?? [] as $op): 
           $opImage = !empty($op['image']) ? $op['image'] : 'images/projectcard3.webp';
           $githubUrl = !empty($op['github_url']) ? $op['github_url'] : 'https://github.com/gangasagar12';
+          $liveUrl = !empty($op['live_url']) ? $op['live_url'] : '';
         ?>
-        <article class="ed-archive-card project-archive-card" data-category="other">
-          <a href="<?= htmlspecialchars($githubUrl) ?>" target="_blank" rel="noopener noreferrer" class="ed-archive-media" aria-label="<?= htmlspecialchars($op['title']) ?>">
-            <img src="/<?= ltrim(htmlspecialchars($opImage), '/') ?>"
-                 alt="<?= htmlspecialchars($op['title']) ?>"
-                 loading="lazy"
-                 onerror="this.onerror=null; this.src='/images/projectcard3.webp'" />
-            <span class="ed-archive-pill"><?= htmlspecialchars($op['category'] ?? 'Software Tool') ?></span>
-            <span class="ed-round-arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
+        <article class="project-archive-card" data-category="other">
+          <div class="project-archive-image-wrap">
+            <a href="<?= htmlspecialchars($githubUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= htmlspecialchars($op['title']) ?>">
+              <img src="/<?= ltrim(htmlspecialchars($opImage), '/') ?>" 
+                   alt="<?= htmlspecialchars($op['title']) ?>" 
+                   loading="lazy" 
+                   onerror="this.onerror=null; this.src='/images/projectcard3.webp'" />
+            </a>
+          </div>
 
-          <div class="ed-archive-body">
-            <h3 class="ed-archive-title">
-              <a href="<?= htmlspecialchars($githubUrl) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($op['title']) ?></a>
+          <div class="project-archive-body">
+            <h3 class="project-archive-title">
+              <a href="<?= htmlspecialchars($githubUrl) ?>" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">
+                <?= htmlspecialchars($op['title']) ?>
+              </a>
             </h3>
 
-            <p class="ed-archive-desc"><?= htmlspecialchars($op['description']) ?></p>
+            <p class="project-archive-desc">
+              <?= htmlspecialchars($op['description']) ?>
+            </p>
 
-            <div class="ed-archive-skills">
-              <?php foreach (array_slice($op['skills_array'] ?? [], 0, 4) as $osk): ?>
-                <span class="ed-skill-chip ed-chip-sm"><?= htmlspecialchars($osk) ?></span>
-              <?php endforeach; ?>
-            </div>
+            <div class="project-archive-footer">
+              <?php if (!empty($liveUrl)): ?>
+              <a href="<?= htmlspecialchars($liveUrl) ?>" target="_blank" rel="noopener noreferrer" class="live-site-link">
+                <span>Live Site</span>
+                <i class="bx bx-link-external" aria-hidden="true"></i>
+              </a>
+              <?php else: ?>
+              <span></span>
+              <?php endif; ?>
 
-            <div class="ed-project-foot">
-              <a href="<?= htmlspecialchars($githubUrl) ?>" target="_blank" rel="noopener noreferrer" class="ed-text-link">Explore Source Code ↗</a>
-              <span class="ed-text-link ed-text-link-muted">GitHub</span>
+              <a href="<?= htmlspecialchars($githubUrl) ?>" target="_blank" rel="noopener noreferrer" class="explore-project-link">
+                <span>Explore</span>
+                <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
         </article>
         <?php endforeach; ?>
 
         <!-- Empty State (Fallback for filters) -->
-        <div class="projects-empty-state ed-empty-state" id="projectsEmptyState">
-          <i class="bx bx-folder-open" aria-hidden="true"></i>
+        <div class="projects-empty-state" id="projectsEmptyState">
+          <i class="bx bx-folder-open"></i>
           <h4>No projects found</h4>
           <p>No projects match the selected category filter at this time.</p>
         </div>

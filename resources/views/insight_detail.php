@@ -45,131 +45,137 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/insights.css" />
 </head>
-<body class="editorial-page insight-detail-page-body">
+<body class="insights-page-body">
 
   <!-- ── Shared Navigation Bar & Mobile Drawer ── -->
   <?php \App\Core\View::partial('navbar', ['active_page' => 'insights']); ?>
 
-  <!-- ── Pure Black Editorial Reading Experience ── -->
-  <main class="ed-article-section">
-    <div class="ed-wrap">
+  <div class="insights-wrapper">
 
-      <!-- Breadcrumb Navigation -->
-      <nav class="ed-article-breadcrumb" aria-label="Breadcrumb">
-        <a href="/insights" class="ed-crumb-pill">
-          <i class="bx bx-arrow-back" aria-hidden="true"></i>
-          <span>All Insights</span>
-        </a>
-        <span class="ed-crumb-sep">/</span>
-        <span class="ed-crumb-current" id="breadcrumbTitle"><?= htmlspecialchars($post['title'] ?? 'Insight Detail') ?></span>
-      </nav>
+    <!-- ── Main Detail Layout (Article + Recent Articles Sidebar) ── -->
+    <main class="insights-detail-main">
+      <div class="insights-container">
 
-      <div class="ed-article-grid">
+        <!-- Breadcrumb Navigation -->
+        <nav class="article-breadcrumb" aria-label="Breadcrumb">
+          <a href="/insights" class="breadcrumb-back-link">
+            <i class="bx bx-arrow-back"></i>
+            <span>All Insights</span>
+          </a>
+          <span class="separator">/</span>
+          <span class="active-title" id="breadcrumbTitle"><?= htmlspecialchars($post['title'] ?? 'Insight Detail') ?></span>
+        </nav>
 
-        <!-- Left Column: Full Editorial Article -->
-        <article class="ed-article-card">
-          <header class="ed-article-header">
-            <span class="ed-article-cat" id="articleCategory"><?= htmlspecialchars($post['category'] ?? 'Engineering') ?></span>
-            <h1 class="ed-article-title" id="articleTitle"><?= htmlspecialchars($post['title'] ?? '') ?></h1>
+        <div class="article-detail-layout">
 
-            <div class="ed-article-meta">
-              <div class="ed-article-author">
-                <img src="/images/logo-square.png" alt="Ganga Sagar Joshi" onerror="this.onerror=null; this.src='/images/ganga-sagar-joshi-profile.jpeg'" />
-                <span>Ganga Sagar Joshi</span>
+          <!-- Left Column: Full Blog Content -->
+          <article class="article-main-card">
+            
+            <header class="article-header">
+              <span class="article-category-badge" id="articleCategory"><?= htmlspecialchars($post['category'] ?? 'Engineering') ?></span>
+              <h1 class="article-main-title" id="articleTitle"><?= htmlspecialchars($post['title'] ?? '') ?></h1>
+
+              <div class="article-meta-row">
+                <div class="article-author-info">
+                  <img src="/images/logo-square.png" alt="Ganga Sagar Joshi" class="article-author-avatar" onerror="this.onerror=null; this.src='/images/ganga-sagar-joshi-profile.jpeg'" />
+                  <span>Ganga Sagar Joshi</span>
+                </div>
+                <div class="article-meta-item">
+                  <i class="bx bx-calendar"></i>
+                  <span id="articleDate"><?= htmlspecialchars($post['date'] ?? 'Nov 2026') ?></span>
+                </div>
+                <div class="article-meta-item">
+                  <i class="bx bx-time-five"></i>
+                  <span id="articleReadTime"><?= htmlspecialchars($post['read_time'] ?? '5 min read') ?></span>
+                </div>
               </div>
-              <div class="ed-article-meta-item">
-                <i class="bx bx-calendar" aria-hidden="true"></i>
-                <span id="articleDate"><?= htmlspecialchars($post['date'] ?? 'Nov 2026') ?></span>
-              </div>
-              <div class="ed-article-meta-item">
-                <i class="bx bx-time-five" aria-hidden="true"></i>
-                <span id="articleReadTime"><?= htmlspecialchars($post['read_time'] ?? '5 min read') ?></span>
-              </div>
-            </div>
-          </header>
+            </header>
 
-          <!-- Featured Image -->
-          <div class="ed-article-media">
-            <img src="/<?= ltrim(htmlspecialchars($post['image'] ?? 'images/projectcard1.jpg'), '/') ?>"
-                 id="articleImage"
-                 alt="<?= htmlspecialchars($post['title'] ?? '') ?>"
-                 onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-          </div>
-
-          <!-- Full Article Body -->
-          <div class="ed-article-body" id="articleContent">
-            <?php
-              $rawContent = $post['content'] ?? ($post['excerpt'] ?? '');
-              if (class_exists(\App\Core\Markdown::class)) {
-                  echo \App\Core\Markdown::parse($rawContent);
-              } else {
-                  echo nl2br(htmlspecialchars($rawContent));
-              }
-            ?>
-          </div>
-
-          <!-- Footer Return Bar -->
-          <div class="ed-article-foot">
-            <a href="/insights" class="ed-pill-btn ed-pill-outline">
-              <span>&larr; Back to All Insights</span>
-            </a>
-            <span class="ed-index-stamp">STRATAFLOW &middot; JOURNAL</span>
-          </div>
-        </article>
-
-        <!-- Right Column: Sticky Editorial Sidebar -->
-        <aside class="ed-article-sidebar" aria-label="Recent insights and author">
-
-          <div class="ed-side-box">
-            <div class="ed-side-head">
-              <span class="ed-kicker" style="margin-bottom:0;"><span class="ed-dot"></span> (RECENT ARTICLES)</span>
+            <!-- Featured Image -->
+            <div class="article-featured-image">
+              <img src="/<?= ltrim(htmlspecialchars($post['image'] ?? 'images/projectcard1.jpg'), '/') ?>" 
+                   id="articleImage" 
+                   alt="<?= htmlspecialchars($post['title'] ?? '') ?>" 
+                   onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
             </div>
 
-            <div class="ed-recent-list" id="recentArticlesList">
-              <?php foreach (($recent ?? []) as $rec): ?>
-              <a href="/insights/<?= urlencode($rec['slug']) ?>"
-                 data-slug="<?= htmlspecialchars($rec['slug']) ?>"
-                 class="ed-recent-item">
-                <div class="ed-recent-thumb">
-                  <img src="/<?= ltrim(htmlspecialchars($rec['image'] ?? 'images/projectcard1.jpg'), '/') ?>"
-                       alt="<?= htmlspecialchars($rec['title']) ?>"
-                       loading="lazy"
-                       onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
-                </div>
-                <div class="ed-recent-info">
-                  <h4 class="ed-recent-title"><?= htmlspecialchars($rec['title']) ?></h4>
-                  <span class="ed-recent-meta"><?= htmlspecialchars($rec['date'] ?? '') ?> &middot; <?= htmlspecialchars($rec['read_time'] ?? '') ?></span>
-                </div>
+            <!-- Full Article Body (Small, professional typography) -->
+            <div class="article-body-content" id="articleContent">
+              <?php 
+                $rawContent = $post['content'] ?? ($post['excerpt'] ?? '');
+                if (class_exists(\App\Core\Markdown::class)) {
+                    echo \App\Core\Markdown::parse($rawContent);
+                } else {
+                    echo nl2br(htmlspecialchars($rawContent));
+                }
+              ?>
+            </div>
+
+            <!-- Footer Return Link -->
+            <div class="article-footer-nav">
+              <a href="/insights" class="btn-back-insights">
+                <i class="bx bx-left-arrow-alt"></i>
+                <span>Back to All Insights</span>
               </a>
-              <?php endforeach; ?>
-            </div>
-          </div>
-
-          <!-- Light Paper Author Card -->
-          <div class="ed-side-paper">
-            <span class="ed-kicker ed-kicker-ink"><span class="ed-dot"></span> (AUTHOR)</span>
-            <div class="ed-author-row">
-              <img src="/images/logo-square.png" alt="Ganga Sagar Joshi" onerror="this.onerror=null; this.src='/images/ganga-sagar-joshi-profile.jpeg'" />
-              <div>
-                <h4>Ganga Sagar Joshi</h4>
-                <span>Full Stack Developer &amp; Co-Founder</span>
+              <div style="font-size: 0.8rem; color: var(--color-text-muted);">
+                Strataflow Technologies &bull; Technical Journal
               </div>
             </div>
-            <p class="ed-author-bio">
-              Co-Founder &amp; Software Engineer at Strataflow Technologies Pvt. Ltd. Specializing in Python, Django, scalable relational databases, and SaaS systems.
-            </p>
-            <a href="/#contact" class="ed-pill-btn ed-pill-ink">
-              <span>Get in Touch</span>
-              <span class="ed-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
 
-        </aside>
+          </article>
+
+          <!-- Right Column: Recent Articles Sidebar -->
+          <aside class="article-sidebar" aria-label="Recent insights and sidebar">
+            
+            <div class="sidebar-widget">
+              <div class="sidebar-widget-header">
+                <i class="bx bx-history"></i>
+                <span>Recent Articles</span>
+              </div>
+
+              <div class="recent-articles-list" id="recentArticlesList">
+                <?php foreach (($recent ?? []) as $rec): ?>
+                <a href="/insights/<?= urlencode($rec['slug']) ?>" 
+                   data-slug="<?= htmlspecialchars($rec['slug']) ?>" 
+                   class="recent-article-item">
+                  <div class="recent-article-thumb">
+                    <img src="/<?= ltrim(htmlspecialchars($rec['image'] ?? 'images/projectcard1.jpg'), '/') ?>" 
+                         alt="<?= htmlspecialchars($rec['title']) ?>" 
+                         loading="lazy" 
+                         onerror="this.onerror=null; this.src='/images/projectcard1.jpg'" />
+                  </div>
+                  <div class="recent-article-info">
+                    <h4 class="recent-article-title"><?= htmlspecialchars($rec['title']) ?></h4>
+                    <span class="recent-article-date"><?= htmlspecialchars($rec['date'] ?? '') ?> &bull; <?= htmlspecialchars($rec['read_time'] ?? '') ?></span>
+                  </div>
+                </a>
+                <?php endforeach; ?>
+              </div>
+            </div>
+
+            <!-- Author Card -->
+            <div class="sidebar-widget">
+              <div class="sidebar-widget-header">
+                <i class="bx bx-user-circle"></i>
+                <span>About Author</span>
+              </div>
+              <div class="sidebar-author-card">
+                <img src="/images/logo-square.png" alt="Ganga Sagar Joshi" class="sidebar-author-img" onerror="this.onerror=null; this.src='/images/ganga-sagar-joshi-profile.jpeg'" />
+                <div class="sidebar-author-details">
+                  <h4>Ganga Sagar Joshi</h4>
+                  <p>Co-Founder &amp; Software Engineer at Strataflow Technologies Pvt. Ltd. Specializing in Python, Django, scalable relational databases, and enterprise systems.</p>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+
+        </div>
 
       </div>
+    </main>
 
-    </div>
-  </main>
+  </div>
 
   <!-- ── Shared Portfolio Footer ── -->
   <?php \App\Core\View::partial('footer'); ?>
