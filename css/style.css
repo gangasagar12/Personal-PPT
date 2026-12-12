@@ -3215,24 +3215,24 @@ h6 {
 .explore-project-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  color: #ffffff;
-  background: var(--accent);
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  color: var(--accent);
+  background: transparent;
   font-family: var(--ff-h);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background var(--t), border-color var(--t), transform var(--t);
+  box-shadow: none;
+  transition: color var(--t);
 }
 
 .explore-project-link:hover {
-  background: #3a6b85;
-  border-color: #3a6b85;
-  color: #ffffff;
-  transform: translateY(-1px);
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
 }
 
 .explore-project-link i {
